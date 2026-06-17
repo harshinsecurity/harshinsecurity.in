@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/portfolio/Hero.astro';
+import About from '../components/portfolio/About.astro';
+import HallOfFame from '../components/portfolio/HallOfFame.astro';
+import Projects from '../components/portfolio/Projects.astro';
+import BlogPreview from '../components/portfolio/BlogPreview.astro';
+import Contact from '../components/portfolio/Contact.astro';
+---
+
+<BaseLayout
+  title="Harsh Kumar — Security Researcher"
+  description="Harsh Kumar — Security Researcher & Product Security Engineer. Recognized in Hall of Fame by Apple, Google, Microsoft, and 100+ companies. AppSec, DevSecOps, AI/LLM security, and open source tools."
+  theme="dark"
+>
+  <Hero />
+  <About />
+  <HallOfFame />
+  <Projects />
+  <BlogPreview />
+  <Contact />
+</BaseLayout>

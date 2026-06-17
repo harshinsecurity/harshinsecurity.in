@@ -1,0 +1,74 @@
+---
+import SEOHead from '../components/global/SEOHead.astro';
+import Header from '../components/global/Header.astro';
+import Footer from '../components/global/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishedDate?: Date;
+  theme?: 'dark' | 'light';
+}
+
+const { title, description, image, type, publishedDate, theme = 'dark' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
+    </noscript>
+    <SEOHead
+      title={title}
+      description={description}
+      image={image}
+      type={type}
+      publishedDate={publishedDate}
+    />
+  </head>
+  <body
+    class:list={[
+      'min-h-screen font-sans antialiased noise-overlay',
+      theme === 'dark'
+        ? 'bg-dark-bg text-dark-text'
+        : 'bg-light-bg text-light-text',
+    ]}
+  >
+    <Header theme={theme} />
+    <main>
+      <slot />
+    </main>
+    <Footer theme={theme} />
+
+    <!-- Scroll reveal observer -->
+    <script is:inline>
+      (function() {
+        var observer = new IntersectionObserver(
+          function(entries) {
+            for (var i = 0; i < entries.length; i++) {
+              if (entries[i].isIntersecting) {
+                entries[i].target.setAttribute('data-visible', '');
+                observer.unobserve(entries[i].target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -60px 0px' }
+        );
+        var els = document.querySelectorAll('.reveal');
+        for (var i = 0; i < els.length; i++) { observer.observe(els[i]); }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+---
+import { formatDate } from '../../utils/formatDate';
+import { getReadingTime } from '../../utils/readingTime';
+
+interface Props {
+  post: {
+    id: string;
+    body?: string;
+    data: {
+      title: string;
+      description: string;
+      pubDate: Date;
+      coverImage: string;
+      coverAlt: string;
+      category: string;
+      tags: string[];
+      author: { name: string; avatar: string };
+    };
+  };
+  theme?: 'dark' | 'light';
+}
+
+const { post, theme = 'light' } = Astro.props;
+const { title, description, pubDate, coverImage, coverAlt, category } = post.data;
+const authorName = post.data.author?.name ?? 'Harsh Kumar';
+const readTime = post.body ? getReadingTime(post.body) : '3 min read';
+const isDark = theme === 'dark';
+---
+
+<a
+  href={`/blog/${post.id}`}
+  class:list={[
+    'group flex flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1',
+    isDark
+      ? 'border-dark-border bg-dark-card/50 hover:border-primary-500/30 hover:bg-dark-card hover:shadow-xl hover:shadow-primary-500/5'
+      : 'border-light-border/60 bg-white/50 hover:bg-white hover:shadow-lg hover:shadow-gray-200/50',
+  ]}
+>
+  <!-- Cover Image -->
+  <div class:list={['h-48 overflow-hidden', !coverImage && (isDark ? 'bg-dark-card' : 'bg-light-surface')]}>
+    {coverImage ? (
+      <img
+        src={coverImage}
+        alt={coverAlt || title}
+        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        loading="lazy"
+      />
+    ) : (
+      <div class:list={['flex h-full w-full items-center justify-center text-4xl font-bold', isDark ? 'text-primary-500/20' : 'text-primary-200']}>
+        {category.slice(0, 2).toUpperCase()}
+      </div>
+    )}
+  </div>
+
+  <!-- Content -->
+  <div class="flex flex-1 flex-col p-5">
+    <!-- Meta -->
+    <div class="flex items-center gap-3">
+      <span
+        class:list={[
+          'rounded-md px-2.5 py-1 text-xs font-semibold',
+          isDark
+            ? 'bg-primary-500/15 text-primary-400'
+            : 'bg-primary-50 text-primary-600',
+        ]}
+      >
+        {category}
+      </span>
+      <span class:list={['text-xs', isDark ? 'text-dark-muted' : 'text-light-muted']}>
+        {formatDate(pubDate)} · {readTime}
+      </span>
+    </div>
+
+    <!-- Title -->
+    <h3
+      class:list={[
+        'mt-3 line-clamp-2 text-lg font-semibold leading-snug',
+        isDark ? 'text-white' : 'text-gray-900',
+      ]}
+    >
+      {title}
+    </h3>
+
+    <!-- Description -->
+    <p
+      class:list={[
+        'mt-2 line-clamp-2 flex-1 text-sm leading-relaxed',
+        isDark ? 'text-dark-muted' : 'text-light-muted',
+      ]}
+    >
+      {description}
+    </p>
+
+    <!-- Footer: Author + Arrow -->
+    <div class:list={[
+      'mt-4 flex items-center justify-between border-t pt-4',
+      isDark ? 'border-dark-border' : 'border-light-border',
+    ]}>
+      <div class="flex items-center gap-2.5">
+        <div
+          class:list={[
+            'flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold',
+            isDark ? 'bg-primary-500/15 text-primary-400' : 'bg-primary-50 text-primary-600',
+          ]}
+        >
+          {authorName.split(' ').map(n => n[0]).join('')}
+        </div>
+        <span class:list={['text-sm font-medium', isDark ? 'text-dark-muted' : 'text-light-muted']}>
+          {authorName}
+        </span>
+      </div>
+      <svg
+        class:list={[
+          'h-4 w-4 transition-transform duration-200 group-hover:translate-x-1',
+          isDark ? 'text-dark-muted group-hover:text-primary-400' : 'text-light-muted group-hover:text-primary-600',
+        ]}
+        fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+      </svg>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,234 @@
+---
+---
+
+<section class="relative flex min-h-screen items-center justify-center overflow-hidden px-6">
+  <!-- Background: dot grid -->
+  <div class="dot-grid pointer-events-none absolute inset-0"></div>
+
+  <!-- Background: scan lines -->
+  <div class="scanlines pointer-events-none absolute inset-0"></div>
+
+  <!-- Background: radial glow behind name -->
+  <div class="name-glow pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 mx-auto max-w-4xl text-center">
+    <!-- Role label -->
+    <p class="hero-fade font-mono text-sm tracking-wide text-dark-muted sm:text-base">
+      // security_researcher
+    </p>
+
+    <!-- Name with scramble decode -->
+    <h1 class="mt-6 flex flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-5">
+      <span
+        class="scramble-text text-[clamp(3.5rem,12vw,9rem)] font-extrabold leading-[0.9] tracking-tighter text-white"
+        data-text="HARSH"
+      >HARSH</span>
+      <span
+        class="scramble-text gradient-name text-[clamp(3.5rem,12vw,9rem)] font-extrabold leading-[0.9] tracking-tighter"
+        data-text="KUMAR"
+      >KUMAR</span>
+    </h1>
+
+    <!-- Tagline -->
+    <p class="hero-fade mt-8 text-lg leading-relaxed text-dark-muted sm:text-xl md:text-2xl">
+      I break systems to make them unbreakable.
+    </p>
+
+    <!-- Stats row -->
+    <div class="hero-fade mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm sm:text-base">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white" data-count="100">100</span>
+        <span class="text-primary-400">+</span>
+        <span class="text-dark-muted">Hall of Fames</span>
+      </div>
+      <span class="hidden text-dark-border sm:inline">|</span>
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white" data-count="5">5</span>
+        <span class="text-primary-400">+</span>
+        <span class="text-dark-muted">years AppSec</span>
+      </div>
+      <span class="hidden text-dark-border sm:inline">|</span>
+      <div class="flex items-center gap-2">
+        <span class="text-dark-muted">Apple, Google, Microsoft</span>
+      </div>
+    </div>
+
+    <!-- CTAs -->
+    <div class="hero-fade mt-10 flex flex-wrap items-center justify-center gap-5">
+      <a
+        href="/blog"
+        class="group inline-flex items-center gap-2 rounded-lg border border-primary-500 bg-primary-500/10 px-5 py-2.5 text-sm font-medium text-primary-400 transition-all hover:bg-primary-500/20 hover:shadow-lg hover:shadow-primary-500/10"
+      >
+        case studies
+        <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+      <a
+        href="/#projects"
+        class="group inline-flex items-center gap-2 rounded-lg border border-dark-border px-5 py-2.5 text-sm font-medium text-dark-muted transition-all hover:border-dark-text hover:text-white"
+      >
+        Open source tools
+        <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Email copy -->
+    <div class="hero-fade mt-6">
+      <button
+        id="email-copy"
+        class="inline-flex items-center gap-2 text-sm text-dark-muted transition-colors hover:text-primary-400"
+      >
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+        </svg>
+        <span id="email-text">hi@harshinsecurity.in</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Dot grid background */
+  .dot-grid {
+    background-image: radial-gradient(circle, rgba(30, 30, 50, 0.5) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: center;
+  }
+
+  /* CRT scan lines */
+  .scanlines {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+  }
+
+  /* Radial glow behind name */
+  .name-glow {
+    width: 80vw;
+    height: 50vh;
+    max-width: 900px;
+    background: radial-gradient(ellipse, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+    animation: glow-breathe 4s ease-in-out infinite;
+  }
+
+  @keyframes glow-breathe {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* Gradient text for KUMAR */
+  .gradient-name {
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Hero fade (delayed after scramble) */
+  .hero-fade {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: hero-fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 2.2s;
+  }
+
+  @keyframes hero-fade-in {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Scramble text initial state */
+  .scramble-text {
+    display: inline-block;
+    cursor: default;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-fade {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+
+    .name-glow {
+      animation: none;
+      opacity: 0.7;
+    }
+
+    .scramble-text {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  // Scramble decode effect
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&';
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function scramble(el: HTMLElement) {
+    const target = el.dataset.text || el.textContent || '';
+    if (prefersReducedMotion) { el.textContent = target; return; }
+
+    let frame = 0;
+    const totalFrames = 25;
+    const interval = setInterval(() => {
+      el.textContent = target
+        .split('')
+        .map((char, i) => {
+          if (i < Math.floor((frame / totalFrames) * target.length)) return char;
+          return chars[Math.floor(Math.random() * chars.length)];
+        })
+        .join('');
+      frame++;
+      if (frame > totalFrames) {
+        el.textContent = target;
+        clearInterval(interval);
+      }
+    }, 50);
+  }
+
+  // Hover re-scramble (brief glitch)
+  function glitch(el: HTMLElement) {
+    const target = el.dataset.text || el.textContent || '';
+    if (prefersReducedMotion) return;
+    let frame = 0;
+    const id = setInterval(() => {
+      el.textContent = target
+        .split('')
+        .map((char) => Math.random() > 0.5 ? chars[Math.floor(Math.random() * chars.length)] : char)
+        .join('');
+      frame++;
+      if (frame > 3) { el.textContent = target; clearInterval(id); }
+    }, 60);
+  }
+
+  // Run scramble on load with stagger
+  const els = document.querySelectorAll<HTMLElement>('.scramble-text');
+  els.forEach((el, i) => setTimeout(() => scramble(el), i * 400));
+
+  // Hover interaction
+  els.forEach((el) => el.addEventListener('mouseenter', () => glitch(el)));
+
+  // Email copy
+  const btn = document.getElementById('email-copy');
+  const txt = document.getElementById('email-text');
+  btn?.addEventListener('click', async () => {
+    await navigator.clipboard.writeText('hi@harshinsecurity.in');
+    if (txt) {
+      txt.textContent = 'Email copied!';
+      setTimeout(() => { txt.textContent = 'hi@harshinsecurity.in'; }, 2000);
+    }
+  });
+</script>

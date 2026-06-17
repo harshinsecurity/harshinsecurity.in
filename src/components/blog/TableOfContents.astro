@@ -1,0 +1,70 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const filteredHeadings = headings.filter((h) => h.depth <= 3);
+---
+
+{filteredHeadings.length > 0 && (
+  <nav class="hidden lg:block">
+    <div class="sticky top-24">
+      <h4 class="text-xs font-semibold uppercase tracking-wider text-light-muted">
+        On this page
+      </h4>
+      <ul class="mt-4 space-y-2 border-l border-light-border pl-4">
+        {filteredHeadings.map((heading) => (
+          <li>
+            <a
+              href={`#${heading.slug}`}
+              class:list={[
+                'toc-link block text-sm leading-relaxed transition-colors hover:text-primary-600',
+                heading.depth === 3 ? 'pl-3 text-light-muted/70' : 'text-light-muted',
+              ]}
+              data-slug={heading.slug}
+            >
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+)}
+
+<script>
+  const tocLinks = document.querySelectorAll('.toc-link');
+  const headings = document.querySelectorAll('h2[id], h3[id]');
+
+  if (headings.length > 0 && tocLinks.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            tocLinks.forEach((link) => {
+              link.classList.remove('text-primary-600', 'font-medium');
+              link.classList.add('text-light-muted');
+            });
+            const activeLink = document.querySelector(
+              `.toc-link[data-slug="${entry.target.id}"]`
+            );
+            if (activeLink) {
+              activeLink.classList.remove('text-light-muted');
+              activeLink.classList.add('text-primary-600', 'font-medium');
+            }
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -70% 0px' }
+    );
+
+    headings.forEach((heading) => observer.observe(heading));
+  }
+</script>

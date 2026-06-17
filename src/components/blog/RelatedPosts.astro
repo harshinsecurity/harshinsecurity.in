@@ -1,0 +1,33 @@
+---
+import BlogCard from './BlogCard.astro';
+
+interface Props {
+  posts: Array<{
+    id: string;
+    body?: string;
+    data: {
+      title: string;
+      description: string;
+      pubDate: Date;
+      coverImage: string;
+      coverAlt: string;
+      category: string;
+      tags: string[];
+      author: { name: string; avatar: string };
+    };
+  }>;
+}
+
+const { posts } = Astro.props;
+---
+
+{posts.length > 0 && (
+  <section class="mt-16 border-t border-light-border pt-12">
+    <h3 class="text-xl font-bold text-light-text">Related Posts</h3>
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => (
+        <BlogCard post={post} theme="light" />
+      ))}
+    </div>
+  </section>
+)}

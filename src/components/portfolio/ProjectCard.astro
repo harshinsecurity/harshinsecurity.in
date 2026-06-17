@@ -1,0 +1,46 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  github: string;
+  tags: string[];
+}
+
+const { name, description, github, tags } = Astro.props;
+---
+
+<a
+  href={github}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group flex flex-col rounded-2xl border border-dark-border bg-dark-card/50 p-6 transition-all hover:border-primary-500/30 hover:bg-dark-card hover:-translate-y-1"
+>
+  <!-- Header -->
+  <div class="flex items-start justify-between">
+    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-500/10 text-primary-400">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2 16.1A5 5 0 0115.9 6L10 12.1 6.1 16.1a5 5 0 01-7.1 0z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.9 6L22 12.1 15.9 18.2"/>
+      </svg>
+    </div>
+    <svg
+      class="h-4 w-4 text-dark-muted transition-transform group-hover:translate-x-1 group-hover:text-primary-400"
+      fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/>
+    </svg>
+  </div>
+
+  <!-- Content -->
+  <h4 class="mt-4 text-lg font-semibold text-white">{name}</h4>
+  <p class="mt-2 flex-1 text-sm leading-relaxed text-dark-muted">{description}</p>
+
+  <!-- Tags -->
+  <div class="mt-4 flex flex-wrap gap-2">
+    {tags.map((tag) => (
+      <span class="rounded-md bg-dark-border/50 px-2.5 py-1 text-xs font-medium text-dark-muted">
+        {tag}
+      </span>
+    ))}
+  </div>
+</a>
