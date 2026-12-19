@@ -27,8 +27,8 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags))].sort();
 ---
 
 <BaseLayout
-  title={`${tag} Posts`}
-  description={`Blog posts tagged with ${tag}`}
+  title={`Posts tagged ${tag}`}
+  description={`Harsh Kumar's posts tagged ${tag}: security research, write-ups and notes.`}
   theme="light"
 >
   <div class="mx-auto max-w-6xl px-6 pt-28 pb-16">
