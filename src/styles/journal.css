@@ -171,3 +171,16 @@ html.js .journal .rise.in { opacity: 1; transform: none; }
   html.js .journal .rise { opacity: 1; transform: none; transition: none; }
   .journal .list a, .journal .list a::before, .journal .topics a::before, .journal .latest .cover img { transition-duration: .01ms !important; }
 }
+
+/* ---------- print: just the post ---------- */
+@media print {
+  .site-header, .site-footer, .toc, .post-end, .related, .series, .copy, .theme-paper::before { display: none !important; }
+  .theme-paper, .journal { background: #fff !important; padding: 0 !important; }
+  .journal .post-grid { display: block; margin-top: 24px; }
+  .journal .prose { font-size: 11.5pt; line-height: 1.55; }
+  .journal .prose pre { white-space: pre-wrap; border: 1px solid #999; background: #f6f6f6 !important; color: #111; }
+  .journal .prose pre span { color: inherit !important; }
+  .journal .prose a::after { content: " (" attr(href) ")"; font-size: .85em; color: #555; }
+  .journal .prose :is(h2, h3) { break-after: avoid; }
+  .journal .prose :is(pre, img, table) { break-inside: avoid; }
+}
