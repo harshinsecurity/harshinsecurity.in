@@ -1,0 +1,66 @@
+# Netlify config (the live domain is served by Netlify). Mirrors vercel.json; keep both in sync.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[redirects]]
+  from = "/blog/posts/hacking-graphql-applications-part-1"
+  to = "/blog/graphql-security-part-1"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/posts/hacking-graphql-applications-part-2"
+  to = "/blog/graphql-security-part-2"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/posts/hacking-graphql-applications-part-3"
+  to = "/blog/graphql-security-part-2"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/posts/everything-required-to-test-a-novel-oAuth-2.0-implementation."
+  to = "/blog/oauth-exploitation"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/posts/what-is-gravity-part1"
+  to = "/blog/what-is-gravity-part-1"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/posts/what-is-gravity-part2"
+  to = "/blog/what-is-gravity-part-2"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/posts/the-quantum-threat-part1"
+  to = "/blog/quantum-threat-part-1"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/categories"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/posts"
+  to = "/blog"
+  status = 301
+  force = true

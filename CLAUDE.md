@@ -12,4 +12,4 @@ Astro 6 static site (Tailwind 4) for Harsh Kumar's portfolio and blog. `npm run 
 
 ## Content
 - Hall of Fame: `src/data/hallOfFame.ts`. Tools: `src/data/projects.ts` (first entry is shown large). Posts: `src/content/blog/*.mdx`; the homepage reads series names from frontmatter.
-- Old Next.js blog URLs (`/blog/posts/...`) redirect via `vercel.json` and `astro.config.mjs` `redirects`. Keep both in sync when adding posts with legacy links.
+- Old Next.js blog URLs (`/blog/posts/...`) redirect via `netlify.toml` (live host), `vercel.json` and `astro.config.mjs` `redirects`. Keep all three in sync when adding posts with legacy links.
