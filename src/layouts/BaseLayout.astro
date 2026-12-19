@@ -63,24 +63,5 @@ const { title, description, image, type, publishedDate, theme = 'dark' } = Astro
       <slot />
     </main>
     <Footer />
-
-    <!-- Scroll reveal observer -->
-    <script is:inline>
-      (function() {
-        var observer = new IntersectionObserver(
-          function(entries) {
-            for (var i = 0; i < entries.length; i++) {
-              if (entries[i].isIntersecting) {
-                entries[i].target.setAttribute('data-visible', '');
-                observer.unobserve(entries[i].target);
-              }
-            }
-          },
-          { threshold: 0.08, rootMargin: '0px 0px -60px 0px' }
-        );
-        var els = document.querySelectorAll('.reveal');
-        for (var i = 0; i < els.length; i++) { observer.observe(els[i]); }
-      })();
-    </script>
   </body>
 </html>

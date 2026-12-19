@@ -56,29 +56,6 @@ html {
 }
 
 /* ===========================
-   SCROLL REVEAL ANIMATIONS
-   =========================== */
-.reveal {
-  opacity: 0 !important;
-  transform: translateY(24px) !important;
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal[data-visible] {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
-}
-
-/* Stagger delays for children */
-.reveal-stagger > *:nth-child(1) { transition-delay: 0s; }
-.reveal-stagger > *:nth-child(2) { transition-delay: 0.08s; }
-.reveal-stagger > *:nth-child(3) { transition-delay: 0.16s; }
-.reveal-stagger > *:nth-child(4) { transition-delay: 0.24s; }
-.reveal-stagger > *:nth-child(5) { transition-delay: 0.32s; }
-.reveal-stagger > *:nth-child(6) { transition-delay: 0.4s; }
-
-/* ===========================
    ANIMATED UNDERLINE LINKS
    =========================== */
 .link-underline {
@@ -131,11 +108,6 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
 
   .hero-letter {
     opacity: 1 !important;

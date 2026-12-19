@@ -22,6 +22,8 @@ export default defineConfig({
   integrations: [mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
+    // Ship every script as a file so the CSP in vercel.json needs no per-build hashes.
+    build: { assetsInlineLimit: 0 },
   },
   markdown: {
     shikiConfig: {

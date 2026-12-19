@@ -18,3 +18,8 @@ Astro 6 static site (Tailwind 4) for Harsh Kumar's portfolio and blog. `npm run 
 - Editor: Sveltia CMS self-hosted at `public/admin/` (pinned 5.12.0, `cms/` holds the npm dist JS). Config `public/admin/config.yml`; its fields must match `src/content.config.ts`. Media goes to `public/images/blog/`.
 - `src/content/blog/_TEMPLATE.md` is the copy-me template; files starting with `_` are ignored by the content loader.
 - README.md is the plain-language writing guide for Harsh. Keep it in sync with the schema.
+
+## Security headers
+- `vercel.json` sets HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP, X-Frame-Options and a CSP on every page except `/admin` (the editor needs unpkg and the GitHub API).
+- CSP `script-src` is `'self'` plus one hash: the inline `document.documentElement.classList.add("js")` in `BaseLayout`. If you change that line, update the hash. All other scripts ship as files (`vite.build.assetsInlineLimit: 0`), so never add another `is:inline` script without hashing it.
+- `style-src` allows `'unsafe-inline'` because Shiki colours code tokens with style attributes.
