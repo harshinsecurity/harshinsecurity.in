@@ -188,3 +188,11 @@ html.js .journal .rise.in { opacity: 1; transform: none; }
   .journal .prose :is(h2, h3) { break-after: avoid; }
   .journal .prose :is(pre, img, table) { break-inside: avoid; }
 }
+
+/* Markdown extras: task lists and footnotes */
+.journal .prose .contains-task-list { list-style: none; padding-left: 0; }
+.journal .prose .task-list-item input { margin: 0 .5em 0 0; accent-color: var(--ink); vertical-align: -.1em; }
+.journal .prose .footnotes { margin-top: 3em; padding-top: 1.2em; border-top: 1px solid var(--rule); font-size: 15px; color: var(--soft); }
+.journal .prose .footnotes h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; margin: 0; }
+.journal .prose .footnotes ol { margin: 0; }
+.journal .prose sup a { text-decoration: none; padding: 0 .1em; }
