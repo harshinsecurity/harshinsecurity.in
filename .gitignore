@@ -26,8 +26,8 @@ pnpm-debug.log*
 # playwright MCP logs
 .playwright-mcp/
 
-# dev screenshots
-*.png
+# dev screenshots (root only; images under public/ are site assets)
+/*.png
 
 # remember plugin logs
 .remember/
