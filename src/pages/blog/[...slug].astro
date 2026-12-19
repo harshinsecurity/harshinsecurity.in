@@ -1,4 +1,5 @@
 ---
+import { sized, srcset } from '../../utils/images.mjs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TableOfContents from '../../components/blog/TableOfContents.astro';
 import SeriesNav from '../../components/blog/SeriesNav.astro';
@@ -90,7 +91,7 @@ const share = {
 
       {coverImage && (
         <figure class="post-cover">
-          <img src={coverImage} alt={coverAlt || ''} width="1200" height="630" fetchpriority="high" decoding="async" />
+          <img src={sized(coverImage, 1600)} srcset={srcset(coverImage)} sizes="(min-width: 1120px) 1040px, calc(100vw - 48px)" alt={coverAlt || ''} width="1200" height="630" fetchpriority="high" decoding="async" />
         </figure>
       )}
 

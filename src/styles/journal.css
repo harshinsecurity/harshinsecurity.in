@@ -87,7 +87,7 @@
 .journal .byline .tags a { text-decoration: none; font: 400 13px var(--mono); }
 .journal .byline .tags a:hover { color: var(--signal); }
 .journal .post-cover { margin: 44px 0 0; max-width: 1040px; border: 1px solid var(--rule); background: var(--sheet); }
-.journal .post-cover img { display: block; width: 100%; height: auto; }
+.journal .post-cover img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
 
 /* ---------- post body + toc ---------- */
 .journal .post-grid { display: grid; grid-template-columns: minmax(0, 720px) 240px; justify-content: space-between; gap: 64px; margin-top: 56px; }

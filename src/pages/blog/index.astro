@@ -1,4 +1,5 @@
 ---
+import { sized, srcset } from '../../utils/images.mjs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TagFilter from '../../components/blog/TagFilter.astro';
 import PostList from '../../components/blog/PostList.astro';
@@ -37,7 +38,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
               <span class="read">Read the post</span>
             </div>
             {latest.data.coverImage && (
-              <div class="cover"><img src={latest.data.coverImage} alt={latest.data.coverAlt || ''} loading="eager" decoding="async" width="1200" height="630" /></div>
+              <div class="cover"><img src={sized(latest.data.coverImage, 1040)} srcset={srcset(latest.data.coverImage, [640, 1040, 1600])} sizes="(min-width: 860px) 50vw, 100vw" alt={latest.data.coverAlt || ''} loading="eager" decoding="async" width="1200" height="630" /></div>
             )}
           </a>
           <PostList posts={rest} />

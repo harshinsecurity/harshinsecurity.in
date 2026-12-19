@@ -4,6 +4,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { readdirSync, readFileSync } from 'node:fs';
+import rehypeImages from './src/utils/rehype-images.mjs';
 
 // Last-modified dates for the sitemap, read from each post's frontmatter.
 const postDates = Object.fromEntries(
@@ -49,6 +50,7 @@ export default defineConfig({
     build: { assetsInlineLimit: 0 },
   },
   markdown: {
+    rehypePlugins: [rehypeImages],
     shikiConfig: {
       themes: {
         light: 'github-light',
