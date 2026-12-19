@@ -1,43 +1,53 @@
-# Astro Starter Kit: Minimal
+# harshinsecurity.in
+
+Harsh Kumar's portfolio and blog. Astro static site, hosted on Vercel. Every push to `main` goes live in about a minute.
+
+## Writing a blog post
+
+### The easy way: the editor at /admin
+
+1. Open **https://harshinsecurity.in/admin**.
+2. The first time, choose **Sign in with token** and paste a GitHub token
+   (create one at github.com → Settings → Developer settings → Fine-grained tokens:
+   repository `harshinsecurity/harshinsecurity.in` only, permission **Contents: Read and write**).
+   The editor remembers it in this browser.
+3. Click **New Post**. Fill in the title and short description, then write.
+   Paste or drag images straight into the post.
+4. Leave **Draft** on while you work and press **Save** as often as you like. Drafts never show on the site.
+5. To publish, switch **Draft** off and press **Save**. The post is live about a minute later.
+
+To edit or unpublish an existing post, open it from the list, change it (or switch Draft back on) and Save.
+
+### The other way: GitHub or your editor
+
+1. Copy `src/content/blog/_TEMPLATE.md` to a new file, for example `src/content/blog/idor-in-graphql.md`.
+   The file name becomes the address: `harshinsecurity.in/blog/idor-in-graphql`.
+2. Fill in the lines at the top, write below them, and set `draft: false` when it's ready.
+3. Commit to `main`. That's it.
+
+Images go in `public/images/blog/` and are linked as `/images/blog/name.png`.
+
+### What each field does
+
+| Field | Needed? | What it's for |
+|---|---|---|
+| `title` | yes | Headline on the post and in link previews |
+| `description` | yes | One or two sentences for the blog list, Google and link previews |
+| `pubDate` | yes | Publish date, `YYYY-MM-DD` |
+| `draft` | no | `true` hides the post from the site |
+| `category` | no | Defaults to Security. Physics and Security posts also appear in "Outside the bug hunt" on the home page |
+| `tags` | no | Powers the tag pages and "related posts" |
+| `coverImage`, `coverAlt` | no | Cover at the top of the post and the share image. Without one, the site card is used |
+| `series` | no | `name`, `part`, `total` for multi-part posts. Adds the series navigation |
+
+Moving a post that was live at an old address? Add a redirect to `vercel.json` (and `netlify.toml`, `astro.config.mjs`).
+
+## Running it locally
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # outputs dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Design notes for contributors live in `CLAUDE.md`.

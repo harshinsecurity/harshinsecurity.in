@@ -1,0 +1,84 @@
+# Blog editor at https://harshinsecurity.in/admin
+# Sign in with a GitHub token (fine-grained, this repo only, Contents: read and write).
+# Publishing commits to main; Vercel deploys it in about a minute.
+backend:
+  name: github
+  repo: harshinsecurity/harshinsecurity.in
+  branch: main
+  commit_messages:
+    create: "Add post: {{slug}}"
+    update: "Update post: {{slug}}"
+    delete: "Delete post: {{slug}}"
+    uploadMedia: "Upload image: {{path}}"
+    deleteMedia: "Delete image: {{path}}"
+
+site_url: https://harshinsecurity.in
+display_url: https://harshinsecurity.in
+media_folder: public/images/blog
+public_folder: /images/blog
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Post
+    description: Write in the editor, set Draft off, then Save. The post is live about a minute later.
+    folder: src/content/blog
+    extension: mdx
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    preview_path: "blog/{{slug}}"
+    summary: "{{title}} ({{pubDate}}){{draft | ternary(' · draft', '')}}"
+    sortable_fields: [pubDate, title, category]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+      - { label: Published, field: draft, pattern: false }
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Short description
+        name: description
+        widget: text
+        hint: One or two sentences. Shown on the blog list, in search results and when the link is shared.
+      - label: Publish date
+        name: pubDate
+        widget: datetime
+        format: YYYY-MM-DD
+        time_format: false
+        default: "{{now}}"
+      - label: Draft
+        name: draft
+        widget: boolean
+        default: true
+        hint: Drafts are saved but not shown on the site. Turn this off to publish.
+      - label: Category
+        name: category
+        widget: select
+        options: [Security, GraphQL, OAuth, AI, Physics]
+        default: Security
+      - label: Tags
+        name: tags
+        widget: list
+        default: []
+        hint: Lowercase words separated by commas, like graphql, bug-bounty.
+      - label: Cover image
+        name: coverImage
+        widget: image
+        required: false
+        hint: Optional. Used at the top of the post and when the link is shared. 1200 x 630 works best.
+      - { label: Cover image description, name: coverAlt, widget: string, required: false }
+      - label: Series
+        name: series
+        widget: object
+        required: false
+        collapsed: true
+        hint: Only for multi-part posts.
+        fields:
+          - { label: Series name, name: name, widget: string }
+          - { label: Part number, name: part, widget: number, value_type: int }
+          - { label: Total parts, name: total, widget: number, value_type: int }
+      - { label: Post, name: body, widget: markdown }

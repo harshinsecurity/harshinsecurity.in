@@ -13,3 +13,8 @@ Astro 6 static site (Tailwind 4) for Harsh Kumar's portfolio and blog. `npm run 
 ## Content
 - Hall of Fame: `src/data/hallOfFame.ts`. Tools: `src/data/projects.ts` (first entry is shown large). Posts: `src/content/blog/*.mdx`; the homepage reads series names from frontmatter.
 - Old Next.js blog URLs (`/blog/posts/...`) redirect via `netlify.toml` (live host), `vercel.json` and `astro.config.mjs` `redirects`. Keep all three in sync when adding posts with legacy links.
+
+## Blog authoring
+- Editor: Sveltia CMS self-hosted at `public/admin/` (pinned 5.12.0, `cms/` holds the npm dist JS). Config `public/admin/config.yml`; its fields must match `src/content.config.ts`. Media goes to `public/images/blog/`.
+- `src/content/blog/_TEMPLATE.md` is the copy-me template; files starting with `_` are ignored by the content loader.
+- README.md is the plain-language writing guide for Harsh. Keep it in sync with the schema.

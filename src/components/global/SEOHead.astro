@@ -11,13 +11,21 @@ interface Props {
 const {
   title,
   description,
-  image = '/og-image.png',
+  image: imageProp,
   canonicalURL = Astro.url.href,
   type = 'website',
   publishedDate,
 } = Astro.props;
 
-const fullTitle = title === 'Home' ? 'Harsh Kumar — Security Researcher' : `${title} | Harsh Kumar`;
+// Posts without a cover image fall back to the site card.
+const image = imageProp || '/og-image.png';
+// Avoid "Harsh Kumar — … | Harsh Kumar" when a page already names Harsh.
+const fullTitle =
+  title === 'Home'
+    ? 'Harsh Kumar — Security Researcher'
+    : title.includes('Harsh Kumar')
+      ? title
+      : `${title} | Harsh Kumar`;
 ---
 
 <!-- Primary Meta Tags -->

@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const blog = defineCollection({
-  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+  loader: glob({ base: './src/content/blog', pattern: '**/[^_]*.{md,mdx}' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -11,8 +11,8 @@ const blog = defineCollection({
     updatedDate: z.coerce.date().optional(),
     coverImage: z.string().default(''),
     coverAlt: z.string().default(''),
-    tags: z.array(z.string()),
-    category: z.string(),
+    tags: z.array(z.string()).default([]),
+    category: z.string().default('Security'),
     draft: z.boolean().default(false),
     series: z
       .object({
