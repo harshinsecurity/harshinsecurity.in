@@ -5,6 +5,7 @@
    Scoped under .journal. Tokens come from record.css.
    ========================================================== */
 .journal { padding: 132px 0 96px; }
+@media (max-width: 600px) { .journal { padding-top: 104px; } }
 .journal a { color: inherit; }
 
 /* ---------- index header ---------- */
@@ -75,9 +76,9 @@
 
 /* ---------- post header ---------- */
 .journal .post-head { max-width: 860px; }
-.journal .crumbs { font: 400 14px var(--mono); color: var(--soft); margin: 0 0 26px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.journal .crumbs { font: 400 14px/1.6 var(--mono); color: var(--soft); margin: 0 0 26px; }
 .journal .crumbs a { text-decoration: none; border-bottom: 1px solid var(--rule); }
-.journal .crumbs span::before { content: "/"; margin-right: 14px; color: var(--rule); }
+.journal .crumbs span::before { content: "/"; margin: 0 12px; color: var(--rule); }
 .journal .crumbs a:hover { color: var(--ink); border-color: var(--ink); }
 .journal .post-head h1 { font: 700 clamp(34px, 6.2vw, 80px)/1 var(--display); letter-spacing: -.012em; margin: 0; text-wrap: balance; }
 .journal .post-head .dek { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; color: var(--soft); margin: 24px 0 0; max-width: 56ch; }
