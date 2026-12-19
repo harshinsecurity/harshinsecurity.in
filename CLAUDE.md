@@ -8,7 +8,7 @@ Astro 6 static site (Tailwind 4) for Harsh Kumar's portfolio and blog. `npm run 
 - Hero text is painted at load (bars sit on top of it), so LCP is not delayed. Never start primary copy at opacity 0.
 - Scroll reveals only apply when `html.js` is set (added inline in `BaseLayout`), so no-JS visitors see everything. Every motion has a `prefers-reduced-motion` still state.
 - Hover motion is gated to `(hover: hover) and (pointer: fine)`. Easing: `--ease-out` for entrances, `--ease-inout` for bars.
-- Fonts: IBM Plex Sans, Sans Condensed (display) and Mono from Google Fonts.
+- Fonts: IBM Plex Sans, Sans Condensed (display) and Mono, self-hosted via @fontsource (latin subset) and imported in `BaseLayout`; the hero display and body weights are preloaded. No Google Fonts request.
 
 ## Content
 - Hall of Fame: `src/data/hallOfFame.ts`. Tools: `src/data/projects.ts` (first entry is shown large). Posts: `src/content/blog/*.mdx`; the homepage reads series names from frontmatter.
