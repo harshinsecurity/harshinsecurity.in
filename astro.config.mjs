@@ -4,19 +4,28 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { readdirSync, readFileSync } from 'node:fs';
+import yaml from 'js-yaml';
 import rehypeImages from './src/utils/rehype-images.mjs';
 
-// Last-modified dates for the sitemap, read from each post's frontmatter.
+// Post frontmatter, read once for the sitemap (dates and thin tag pages).
+const posts = readdirSync('./src/content/blog')
+  .filter((f) => /^[^_].*\.mdx?$/.test(f))
+  .map((f) => {
+    const fm = yaml.load(readFileSync(`./src/content/blog/${f}`, 'utf8').split(/^---$/m)[1] ?? '') ?? {};
+    return { slug: f.replace(/\.mdx?$/, ''), ...fm };
+  })
+  .filter((p) => p.draft !== true);
+
+// Last-modified dates for the sitemap.
 const postDates = Object.fromEntries(
-  readdirSync('./src/content/blog')
-    .filter((f) => /^[^_].*\.mdx?$/.test(f))
-    .map((f) => {
-      const fm = readFileSync(`./src/content/blog/${f}`, 'utf8').split('---')[1] ?? '';
-      const date = (fm.match(/^updatedDate:\s*["']?([\d-]+)/m) ?? fm.match(/^pubDate:\s*["']?([\d-]+)/m))?.[1];
-      return [f.replace(/\.mdx?$/, ''), date];
-    })
-    .filter(([, d]) => d),
+  posts.filter((p) => p.updatedDate ?? p.pubDate).map((p) => [p.slug, p.updatedDate ?? p.pubDate]),
 );
+
+// Tag pages with a single post are marked noindex (thin pages); keep them out of the sitemap too.
+const slug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const tagCount = {};
+for (const p of posts) for (const t of p.tags ?? []) tagCount[slug(t)] = (tagCount[slug(t)] ?? 0) + 1;
+const thinTags = new Set(Object.keys(tagCount).filter((k) => tagCount[k] < 2));
 
 export default defineConfig({
   site: 'https://harshinsecurity.in',
@@ -36,7 +45,10 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/blog/posts') && !page.endsWith('/blog/categories'),
+      filter: (page) =>
+        !page.includes('/blog/posts') &&
+        !page.endsWith('/blog/categories') &&
+        !thinTags.has(page.match(/\/blog\/tag\/([^/]+)$/)?.[1] ?? ''),
       serialize(item) {
         const slug = item.url.match(/\/blog\/([^/]+)$/)?.[1];
         if (slug && postDates[slug]) item.lastmod = new Date(postDates[slug]).toISOString();

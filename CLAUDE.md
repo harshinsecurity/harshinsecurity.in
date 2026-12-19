@@ -26,7 +26,7 @@ Astro 6 static site (Tailwind 4) for Harsh Kumar's portfolio and blog. `npm run 
 
 ## Discovery files
 - `public/.well-known/security.txt` (RFC 9116) points to hi@harshinsecurity.in. Bump `Expires` before 2027-12-31.
-- `astro.config.mjs` reads each post's `pubDate` (or `updatedDate`) from frontmatter and sets sitemap `lastmod`; legacy `/blog/posts` and `/blog/categories` URLs are filtered out of the sitemap.
+- `astro.config.mjs` reads post frontmatter with js-yaml: sitemap `lastmod` = `updatedDate` or `pubDate`; legacy `/blog/posts` and `/blog/categories` URLs and tag pages with fewer than 2 posts are left out of the sitemap. Those tag pages and the 404 render `noindex, follow` (BaseLayout `noindex` prop) instead of a canonical.
 
 ## Images
 - `src/utils/images.mjs`: Cloudinary URLs (old posts) get `f_auto,q_auto,c_limit,w_N` transforms and a srcset; social cards use a 1200x630 `c_fill` crop. Local images pass through untouched.

@@ -30,6 +30,7 @@ const tags = tagCounts(allPosts);
   title={`Posts tagged ${tag}`}
   description={`Harsh Kumar's posts tagged ${tag}: security research, write-ups and notes.`}
   theme="paper"
+  noindex={posts.length < 2}
 >
   <div class="journal">
     <div class="rec-wrap">
