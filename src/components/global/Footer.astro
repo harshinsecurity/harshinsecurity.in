@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
   <div class="rec-wrap">
     <div class="row1">
       <div>
-        <p class="ask">Found a bug, or want a second pair of eyes?</p>
+        <h2 class="ask">Found a bug, or want a second pair of eyes?</h2>
         <div class="mailbox">
           <a class="addr" href={`mailto:${email}`}>{email}</a>
           <button class="rec-btn" id="copy-email" type="button" data-email={email}>Copy address</button>
@@ -24,18 +24,18 @@ const year = new Date().getFullYear();
       </div>
       <div class="meta">
         <div>
-          <h5>Elsewhere</h5>
+          <h3>Elsewhere</h3>
           <ul>
             {elsewhere.map((s) => <li><a href={s.url} rel="me noopener" target="_blank">{s.name === 'Twitter' ? 'X' : s.name}</a></li>)}
             <li><a href="/rss.xml">RSS feed</a></li>
           </ul>
         </div>
         <div>
-          <h5>My local time</h5>
+          <h3>My local time</h3>
           <p id="clock">India (IST)</p>
           {latest && (
             <>
-              <h5 style="margin-top:22px">Latest writeup</h5>
+              <h3 style="margin-top:22px">Latest writeup</h3>
               <p><a href={`/blog/${latest.id}`}>{latest.data.title}</a></p>
             </>
           )}

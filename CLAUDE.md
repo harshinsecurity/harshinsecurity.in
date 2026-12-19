@@ -23,3 +23,7 @@ Astro 6 static site (Tailwind 4) for Harsh Kumar's portfolio and blog. `npm run 
 - `vercel.json` sets HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP, X-Frame-Options and a CSP on every page except `/admin` (the editor needs unpkg and the GitHub API).
 - CSP `script-src` is `'self'` plus one hash: the inline `document.documentElement.classList.add("js")` in `BaseLayout`. If you change that line, update the hash. All other scripts ship as files (`vite.build.assetsInlineLimit: 0`), so never add another `is:inline` script without hashing it.
 - `style-src` allows `'unsafe-inline'` because Shiki colours code tokens with style attributes.
+
+## Discovery files
+- `public/.well-known/security.txt` (RFC 9116) points to hi@harshinsecurity.in. Bump `Expires` before 2027-12-31.
+- `astro.config.mjs` reads each post's `pubDate` (or `updatedDate`) from frontmatter and sets sitemap `lastmod`; legacy `/blog/posts` and `/blog/categories` URLs are filtered out of the sitemap.

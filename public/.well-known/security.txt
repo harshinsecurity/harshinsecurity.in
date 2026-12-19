@@ -1,0 +1,5 @@
+# Found something on harshinsecurity.in? Thank you. Please tell me first.
+Contact: mailto:hi@harshinsecurity.in
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, hi
+Canonical: https://harshinsecurity.in/.well-known/security.txt

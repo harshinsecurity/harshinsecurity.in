@@ -3,6 +3,19 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { readdirSync, readFileSync } from 'node:fs';
+
+// Last-modified dates for the sitemap, read from each post's frontmatter.
+const postDates = Object.fromEntries(
+  readdirSync('./src/content/blog')
+    .filter((f) => /^[^_].*\.mdx?$/.test(f))
+    .map((f) => {
+      const fm = readFileSync(`./src/content/blog/${f}`, 'utf8').split('---')[1] ?? '';
+      const date = (fm.match(/^updatedDate:\s*["']?([\d-]+)/m) ?? fm.match(/^pubDate:\s*["']?([\d-]+)/m))?.[1];
+      return [f.replace(/\.mdx?$/, ''), date];
+    })
+    .filter(([, d]) => d),
+);
 
 export default defineConfig({
   site: 'https://harshinsecurity.in',
@@ -19,7 +32,17 @@ export default defineConfig({
     '/blog/posts/the-quantum-threat-part1': '/blog/quantum-threat-part-1',
     '/blog/categories': '/blog',
   },
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: (page) => !page.includes('/blog/posts') && !page.endsWith('/blog/categories'),
+      serialize(item) {
+        const slug = item.url.match(/\/blog\/([^/]+)$/)?.[1];
+        if (slug && postDates[slug]) item.lastmod = new Date(postDates[slug]).toISOString();
+        return item;
+      },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
     // Ship every script as a file so the CSP in vercel.json needs no per-build hashes.

@@ -20,7 +20,7 @@ const nextPart = sorted.find((p) => p.part === currentPart + 1);
 const upcoming = Math.max(0, totalParts - Math.max(...sorted.map((p) => p.part), currentPart));
 ---
 
-<aside class:list={['series', { 'series--end': end }]} aria-label={`${seriesName} series`}>
+<aside class:list={['series', { 'series--end': end }]} aria-label={end ? `${seriesName}: continue the series` : `${seriesName} series`}>
   <p>Part {currentPart} of {totalParts} in <b>{seriesName}</b></p>
   {!end && (
     <ol>
@@ -33,7 +33,7 @@ const upcoming = Math.max(0, totalParts - Math.max(...sorted.map((p) => p.part),
     </ol>
   )}
   {(prevPart || nextPart) && (
-    <nav>
+    <nav aria-label={end ? 'Series parts, end of post' : 'Series parts'}>
       {prevPart ? <a href={`/blog/${prevPart.id}`} rel="prev">Previous: part {prevPart.part}</a> : <span />}
       {nextPart ? <a href={`/blog/${nextPart.id}`} rel="next">Next: part {nextPart.part}</a> : <span />}
     </nav>
