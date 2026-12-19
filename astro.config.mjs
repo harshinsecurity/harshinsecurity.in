@@ -7,6 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://harshinsecurity.in',
   output: 'static',
+  // Links, canonicals and the sitemap all use /blog/post (no trailing slash); vercel.json enforces it.
+  trailingSlash: 'never',
   // Old Next.js blog addresses, so links people shared keep working.
   redirects: {
     '/blog/posts/hacking-graphql-applications-part-1': '/blog/graphql-security-part-1',

@@ -19,6 +19,28 @@ const {
 
 // Posts without a cover image fall back to the site card.
 const image = imageProp || '/og-image.png';
+const isSiteCard = !imageProp;
+const person = {
+  '@type': 'Person',
+  name: 'Harsh Kumar',
+  url: 'https://harshinsecurity.in',
+  jobTitle: 'Product Security Engineer',
+  worksFor: { '@type': 'Organization', name: 'Tekion' },
+  sameAs: ['https://github.com/harshinsecurity', 'https://linkedin.com/in/harshinsecurity', 'https://x.com/harshinsecurity'],
+};
+const jsonLd =
+  type === 'article'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: title,
+        description,
+        image: new URL(image, Astro.site).href,
+        datePublished: publishedDate?.toISOString(),
+        author: person,
+        mainEntityOfPage: canonicalURL,
+      }
+    : { '@context': 'https://schema.org', ...person, description };
 // Avoid "Harsh Kumar — … | Harsh Kumar" when a page already names Harsh.
 const fullTitle =
   title === 'Home'
@@ -43,6 +65,10 @@ const fullTitle =
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(image, Astro.site)} />
+{isSiteCard && <meta property="og:image:width" content="1200" />}
+{isSiteCard && <meta property="og:image:height" content="630" />}
+<meta property="og:site_name" content="Harsh Kumar" />
+<meta property="og:locale" content="en_IN" />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
@@ -55,6 +81,13 @@ const fullTitle =
 {publishedDate && (
   <meta property="article:published_time" content={publishedDate.toISOString()} />
 )}
+
+<!-- Icons and browser chrome -->
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#eceef1" />
+
+<!-- Structured data -->
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
 <!-- RSS -->
 <link rel="alternate" type="application/rss+xml" title="Harsh Kumar's Blog" href="/rss.xml" />
