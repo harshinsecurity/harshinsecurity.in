@@ -211,9 +211,9 @@ html { scroll-padding-top: 80px; }
 .site-footer .meta a { text-decoration: none; color: #d7dae0; transition: color .15s; }
 .site-footer .meta a:hover { color: #fff; }
 .site-footer .meta p { margin: 0; color: #d7dae0; font-variant-numeric: tabular-nums; }
-.site-footer .wordmark { margin-top: 96px; font: 700 clamp(48px, 12.6vw, 200px)/.74 var(--display); letter-spacing: -.045em; white-space: nowrap; display: flex; width: max-content; user-select: none; transform: translateY(.08em); }
+.site-footer .wordmark { margin-top: 96px; font: 700 clamp(48px, 12.6vw, 200px)/.9 var(--display); letter-spacing: -.045em; white-space: nowrap; display: flex; width: max-content; user-select: none; padding-bottom: .2em; }
 .site-footer .wordmark b { position: relative; z-index: 0; margin-left: .04em; padding: 0 .06em; font-weight: 700; color: var(--ink); }
-.site-footer .wordmark b::before { content: ""; position: absolute; inset: 0 0 .04em; background: var(--paper); z-index: -1; transform-origin: left; }
+.site-footer .wordmark b::before { content: ""; position: absolute; inset: 0 0 -.14em; background: var(--paper); z-index: -1; transform-origin: left; }
 .js .site-footer .wordmark b { color: var(--paper); transition: color .3s ease .5s; }
 .js .site-footer .wordmark b::before { transform: scaleX(0); transition: transform .8s var(--ease-inout); }
 .js .site-footer .wordmark.in b { color: var(--ink); }

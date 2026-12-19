@@ -79,7 +79,7 @@
 .journal .crumbs a { text-decoration: none; border-bottom: 1px solid var(--rule); }
 .journal .crumbs span::before { content: "/"; margin-right: 14px; color: var(--rule); }
 .journal .crumbs a:hover { color: var(--ink); border-color: var(--ink); }
-.journal .post-head h1 { font: 700 clamp(40px, 6.2vw, 80px)/.98 var(--display); letter-spacing: -.012em; margin: 0; text-wrap: balance; }
+.journal .post-head h1 { font: 700 clamp(34px, 6.2vw, 80px)/1 var(--display); letter-spacing: -.012em; margin: 0; text-wrap: balance; }
 .journal .post-head .dek { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; color: var(--soft); margin: 24px 0 0; max-width: 56ch; }
 .journal .byline { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 30px 0 0; padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 15px; color: var(--soft); }
 .journal .byline b { color: var(--ink); font-weight: 600; }
@@ -126,6 +126,8 @@
 }
 .journal .prose pre code { font: inherit; background: none; padding: 0; }
 .journal .prose pre span { color: var(--shiki-dark) !important; }
+/* github-dark comments are 3.7:1 on ink; lift them to pass 4.5:1 */
+.journal .prose pre span[style*="--shiki-dark:#6A737D"] { color: #959da7 !important; }
 .journal .prose table { width: 100%; border-collapse: collapse; font-size: 16px; display: block; overflow-x: auto; }
 .journal .prose :is(th, td) { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .journal .prose th { font-weight: 600; border-bottom: 2px solid var(--ink); }

@@ -12,11 +12,12 @@ export async function GET(context: APIContext) {
     description:
       'Security research, vulnerability write-ups, and technical deep dives.',
     site: context.site!,
+    trailingSlash: false,
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.pubDate,
       description: post.data.description,
-      link: `/blog/${post.id}/`,
+      link: `/blog/${post.id}`,
       categories: post.data.tags,
     })),
     customData: `<language>en-us</language>`,
