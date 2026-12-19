@@ -114,6 +114,9 @@
 .journal .prose a:hover { text-decoration-thickness: 2px; }
 .journal .prose strong { font-weight: 600; }
 .journal .prose :is(ul, ol) { padding-left: 1.3em; }
+.journal .prose ul { list-style: disc; }
+.journal .prose ul ul { list-style: circle; }
+.journal .prose ol { list-style: decimal; }
 .journal .prose li + li { margin-top: .35em; }
 .journal .prose li::marker { color: var(--soft); }
 .journal .prose blockquote { margin-left: 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--ink); color: var(--soft); font-style: italic; }
@@ -136,7 +139,7 @@
 .journal .code { position: relative; margin: 1.6em 0; }
 .journal .code pre { margin: 0; }
 .journal .code:hover .copy, .journal .copy:focus-visible, .journal .copy.done { opacity: 1; }
-@media (hover: none) { .journal .copy { opacity: 1; } }
+@media (hover: none) { .journal .copy { opacity: 1; } .journal .code pre { padding-top: 46px; } }
 
 /* ---------- series ---------- */
 .journal .series { background: var(--sheet); border: 1px solid var(--rule); padding: 22px 24px; margin: 0 0 44px; font-size: 16px; }
