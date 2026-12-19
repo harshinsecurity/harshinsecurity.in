@@ -1,33 +1,31 @@
 ---
-import BlogCard from './BlogCard.astro';
+import type { CollectionEntry } from 'astro:content';
+import { getReadingTime } from '../../utils/readingTime';
 
 interface Props {
-  posts: Array<{
-    id: string;
-    body?: string;
-    data: {
-      title: string;
-      description: string;
-      pubDate: Date;
-      coverImage: string;
-      coverAlt: string;
-      category: string;
-      tags: string[];
-      author: { name: string; avatar: string };
-    };
-  }>;
+  posts: CollectionEntry<'blog'>[];
 }
 
 const { posts } = Astro.props;
+const month = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
 {posts.length > 0 && (
-  <section class="mt-16 border-t border-light-border pt-12">
-    <h3 class="text-xl font-bold text-light-text">Related Posts</h3>
-    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {posts.map((post) => (
-        <BlogCard post={post} theme="light" />
+  <section class="related" aria-labelledby="related-h">
+    <h2 id="related-h">Keep reading</h2>
+    <ol class="list">
+      {posts.map((p) => (
+        <li>
+          <a href={`/blog/${p.id}`}>
+            <span class="when">{month(p.data.pubDate)}</span>
+            <div>
+              <b>{p.data.title}</b>
+              <p>{p.data.description}</p>
+            </div>
+            <span class="mins">{p.body ? getReadingTime(p.body) : ''}</span>
+          </a>
+        </li>
       ))}
-    </div>
+    </ol>
   </section>
 )}

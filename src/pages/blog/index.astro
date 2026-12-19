@@ -1,45 +1,57 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import BlogCard from '../../components/blog/BlogCard.astro';
 import TagFilter from '../../components/blog/TagFilter.astro';
+import PostList from '../../components/blog/PostList.astro';
 import { getCollection } from 'astro:content';
+import { tagCounts } from '../../utils/tags';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-const allTags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
+const [latest, ...rest] = posts;
+const tags = tagCounts(posts);
+const first = posts.at(-1)?.data.pubDate.getUTCFullYear();
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <BaseLayout
-  title="Blog"
-  description="Security research, vulnerability analysis, and technical writing by Harsh Kumar."
-  theme="light"
+  title="Writing"
+  description="Security research, bug bounty write-ups and notes by Harsh Kumar: GraphQL, OAuth, APIs, post-quantum crypto and the odd physics essay."
+  theme="paper"
 >
-  <div class="mx-auto max-w-6xl px-6 pt-28 pb-16">
-    <!-- Header -->
-    <div class="reveal">
-      <h1 class="text-4xl font-extrabold tracking-tight text-light-text sm:text-5xl">Blog</h1>
-      <p class="mt-3 max-w-xl text-light-muted">
-        Security research, vulnerability write-ups, and technical deep dives.
-      </p>
-    </div>
+  <div class="journal">
+    <div class="rec-wrap">
+      <header class="j-head">
+        <h1>Writing</h1>
+        <p class="lede"><b>Security research and write-ups</b>, plus notes on whatever I'm learning at the time.</p>
+        <p class="count">{posts.length} posts{first ? ` since ${first}` : ''}</p>
+        <TagFilter tags={tags} />
+      </header>
 
-    <!-- Tag Filter -->
-    <div class="reveal mt-8">
-      <TagFilter tags={allTags} />
+      {latest ? (
+        <>
+          <a class="latest rise" href={`/blog/${latest.id}`}>
+            <div>
+              <p class="meta">Latest · {fmt(latest.data.pubDate)}</p>
+              <h2>{latest.data.title}</h2>
+              <p>{latest.data.description}</p>
+              <span class="read">Read the post</span>
+            </div>
+            {latest.data.coverImage && (
+              <div class="cover"><img src={latest.data.coverImage} alt={latest.data.coverAlt || ''} loading="eager" decoding="async" width="1200" height="630" /></div>
+            )}
+          </a>
+          <PostList posts={rest} />
+        </>
+      ) : (
+        <p class="lede">The first post is on its way.</p>
+      )}
     </div>
-
-    <!-- Posts Grid -->
-    {posts.length > 0 ? (
-      <div class="reveal mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {posts.map((post) => (
-          <BlogCard post={post} theme="light" />
-        ))}
-      </div>
-    ) : (
-      <div class="mt-16 rounded-2xl border border-dashed border-light-border p-16 text-center">
-        <p class="text-lg text-light-muted">No posts yet. Check back soon!</p>
-      </div>
-    )}
   </div>
 </BaseLayout>
+
+<script>
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.journal .rise').forEach((el) => io.observe(el));
+</script>

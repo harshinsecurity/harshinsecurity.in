@@ -2,48 +2,22 @@
 import { slugify } from '../../utils/slugify';
 
 interface Props {
-  tags: string[];
+  tags: { name: string; count: number }[];
   activeTag?: string;
 }
 
 const { tags, activeTag } = Astro.props;
 ---
 
-<div class="overflow-x-auto -mx-6 px-6 pb-2 scrollbar-hide">
-  <div class="flex items-center gap-2 whitespace-nowrap">
-    <a
-      href="/blog"
-      class:list={[
-        'shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
-        !activeTag
-          ? 'bg-primary-600 text-white'
-          : 'bg-light-surface text-light-muted hover:bg-gray-200 hover:text-light-text',
-      ]}
-    >
-      All
-    </a>
-    {tags.map((tag) => (
-      <a
-        href={`/blog/tag/${slugify(tag)}`}
-        class:list={[
-          'shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
-          activeTag === tag
-            ? 'bg-primary-600 text-white'
-            : 'bg-light-surface text-light-muted hover:bg-gray-200 hover:text-light-text',
-        ]}
-      >
-        {tag}
-      </a>
+<nav aria-label="Topics">
+  <ul class="topics">
+    <li><a href="/blog" aria-current={!activeTag ? 'page' : undefined}>All</a></li>
+    {tags.map((t) => (
+      <li>
+        <a href={`/blog/tag/${slugify(t.name)}`} aria-current={activeTag === t.name ? 'page' : undefined}>
+          {t.name}<small>{t.count}</small>
+        </a>
+      </li>
     ))}
-  </div>
-</div>
-
-<style>
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-</style>
+  </ul>
+</nav>

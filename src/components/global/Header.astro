@@ -14,7 +14,7 @@ const links = [
 <header class="site-header">
   <div class="rec-wrap bar">
     <a class="rec-mark" href="/" aria-label="harshinsecurity, home">harsh<b>insecurity</b></a>
-    <p class="where" id="where" aria-hidden="true"></p>
+    <p class="where" id="where" aria-hidden="true">{path.startsWith('/blog') ? 'Writing' : ''}</p>
     <nav aria-label="Main">
       {links.map(({ href, label, keep }) => (
         <a
@@ -33,7 +33,7 @@ const links = [
   const where = document.getElementById('where');
   const sections = document.querySelectorAll<HTMLElement>('[data-name]');
   const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.site-header nav a')];
-  if (where && sections.length) {
+  if (where && sections.length && location.pathname === '/') {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;

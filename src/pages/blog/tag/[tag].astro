@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import BlogCard from '../../../components/blog/BlogCard.astro';
 import TagFilter from '../../../components/blog/TagFilter.astro';
+import PostList from '../../../components/blog/PostList.astro';
 import { getCollection } from 'astro:content';
 import { slugify } from '../../../utils/slugify';
+import { tagCounts } from '../../../utils/tags';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -21,32 +22,30 @@ export async function getStaticPaths() {
 }
 
 const { tag, posts } = Astro.props;
-
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
-const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags))].sort();
+const tags = tagCounts(allPosts);
 ---
 
 <BaseLayout
   title={`Posts tagged ${tag}`}
   description={`Harsh Kumar's posts tagged ${tag}: security research, write-ups and notes.`}
-  theme="light"
+  theme="paper"
 >
-  <div class="mx-auto max-w-6xl px-6 pt-28 pb-16">
-    <div class="reveal">
-      <h1 class="text-4xl font-extrabold tracking-tight text-light-text sm:text-5xl">
-        Posts tagged <span class="text-primary-600">#{tag}</span>
-      </h1>
-      <p class="mt-3 text-light-muted">{posts.length} post{posts.length !== 1 ? 's' : ''} found</p>
-    </div>
-
-    <div class="reveal mt-8">
-      <TagFilter tags={allTags} activeTag={tag} />
-    </div>
-
-    <div class="reveal mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {posts.map((post) => (
-        <BlogCard post={post} theme="light" />
-      ))}
+  <div class="journal">
+    <div class="rec-wrap">
+      <header class="j-head">
+        <h1>{tag}</h1>
+        <p class="count">{posts.length} post{posts.length !== 1 ? 's' : ''} tagged {tag} · <a href="/blog">all writing</a></p>
+        <TagFilter tags={tags} activeTag={tag} />
+      </header>
+      <PostList posts={posts} />
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.journal .rise').forEach((el) => io.observe(el));
+</script>
