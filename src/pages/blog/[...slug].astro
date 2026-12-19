@@ -18,7 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { title, description, pubDate, coverImage, coverAlt, category, tags, series } = post.data;
+const { title, description, pubDate, updatedDate, coverImage, coverAlt, category, tags, series } = post.data;
 const authorName = post.data.author?.name ?? 'Harsh Kumar';
 const { Content, headings } = await render(post);
 const readTime = post.body ? getReadingTime(post.body) : '3 min read';
@@ -66,6 +66,7 @@ const share = {
   image={coverImage}
   type="article"
   publishedDate={pubDate}
+  modifiedDate={updatedDate}
   theme="paper"
 >
   <article class="journal">
@@ -80,6 +81,7 @@ const share = {
         <div class="byline">
           <span><b>{authorName}</b></span>
           <time datetime={pubDate.toISOString().slice(0, 10)}>{formatDate(pubDate)}</time>
+          {updatedDate && updatedDate > pubDate && <span>Updated <time datetime={updatedDate.toISOString().slice(0, 10)}>{formatDate(updatedDate)}</time></span>}
           <span>{readTime}</span>
           {tags.length > 0 && (
             <span class="tags">

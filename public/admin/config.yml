@@ -52,6 +52,13 @@ collections:
         format: YYYY-MM-DD
         time_format: false
         default: "{{now}}"
+      - label: Updated date
+        name: updatedDate
+        widget: datetime
+        format: YYYY-MM-DD
+        time_format: false
+        required: false
+        hint: Only if you changed a published post in a meaningful way. Shown as "Updated" under the title.
       - label: Draft
         name: draft
         widget: boolean

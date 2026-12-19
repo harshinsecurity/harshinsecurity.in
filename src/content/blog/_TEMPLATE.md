@@ -5,6 +5,7 @@
 title: "Your post title"
 description: "One or two sentences for the blog list, search results and link previews."
 pubDate: 2026-12-20
+# updatedDate: 2027-01-15   # optional, only when you change a published post
 draft: true            # change to false to publish
 category: "Security"   # Security, GraphQL, OAuth, AI or Physics
 tags: ["web-security"]

@@ -25,10 +25,11 @@ interface Props {
   image?: string;
   type?: 'website' | 'article';
   publishedDate?: Date;
+  modifiedDate?: Date;
   theme?: 'dark' | 'light' | 'paper';
 }
 
-const { title, description, image, type, publishedDate, theme = 'dark' } = Astro.props;
+const { title, description, image, type, publishedDate, modifiedDate, theme = 'dark' } = Astro.props;
 ---
 
 <!doctype html>
@@ -46,6 +47,7 @@ const { title, description, image, type, publishedDate, theme = 'dark' } = Astro
       image={image}
       type={type}
       publishedDate={publishedDate}
+      modifiedDate={modifiedDate}
     />
   </head>
   <body

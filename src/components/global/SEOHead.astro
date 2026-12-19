@@ -7,6 +7,7 @@ interface Props {
   canonicalURL?: string;
   type?: 'website' | 'article';
   publishedDate?: Date;
+  modifiedDate?: Date;
 }
 
 const {
@@ -16,6 +17,7 @@ const {
   canonicalURL = Astro.url.href,
   type = 'website',
   publishedDate,
+  modifiedDate,
 } = Astro.props;
 
 // Posts without a cover image fall back to the site card.
@@ -38,6 +40,7 @@ const jsonLd =
         description,
         image: new URL(image, Astro.site).href,
         datePublished: publishedDate?.toISOString(),
+        dateModified: (modifiedDate ?? publishedDate)?.toISOString(),
         author: person,
         mainEntityOfPage: canonicalURL,
       }
@@ -81,6 +84,9 @@ const fullTitle =
 
 {publishedDate && (
   <meta property="article:published_time" content={publishedDate.toISOString()} />
+)}
+{(modifiedDate ?? publishedDate) && (
+  <meta property="article:modified_time" content={(modifiedDate ?? publishedDate)!.toISOString()} />
 )}
 
 <!-- Icons and browser chrome -->

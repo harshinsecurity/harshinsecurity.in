@@ -34,6 +34,7 @@ Images go in `public/images/blog/` and are linked as `/images/blog/name.png`.
 | `title` | yes | Headline on the post and in link previews |
 | `description` | yes | One or two sentences for the blog list, Google and link previews |
 | `pubDate` | yes | Publish date, `YYYY-MM-DD` |
+| `updatedDate` | no | Set it when you meaningfully change a published post. Shows "Updated" under the title and tells Google |
 | `draft` | no | `true` hides the post from the site |
 | `category` | no | Defaults to Security. Physics and Security posts also appear in "Outside the bug hunt" on the home page |
 | `tags` | no | Powers the tag pages and "related posts" |
