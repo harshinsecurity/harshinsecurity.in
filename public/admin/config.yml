@@ -5,6 +5,8 @@ backend:
   name: github
   repo: harshinsecurity/harshinsecurity.in
   branch: main
+  # Only the token sign-in works here (no OAuth server), so hide the GitHub OAuth button.
+  auth_methods: [token]
   commit_messages:
     create: "Add post: {{slug}}"
     update: "Update post: {{slug}}"

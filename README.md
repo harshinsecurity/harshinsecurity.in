@@ -7,7 +7,7 @@ Harsh Kumar's portfolio and blog. Astro static site, hosted on Vercel. Every pus
 ### The easy way: the editor at /admin
 
 1. Open **https://harshinsecurity.in/admin**.
-2. The first time, choose **Sign in with token** and paste a GitHub token
+2. The first time, press **Sign In Using Access Token** (the only button there) and paste a GitHub token
    (create one at github.com → Settings → Developer settings → Fine-grained tokens:
    repository `harshinsecurity/harshinsecurity.in` only, permission **Contents: Read and write**).
    The editor remembers it in this browser.
