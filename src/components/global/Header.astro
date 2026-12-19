@@ -1,223 +1,56 @@
 ---
-interface Props {
-  theme?: 'dark' | 'light';
-}
-
-const { theme = 'dark' } = Astro.props;
-const currentPath = Astro.url.pathname;
-
+// Site-wide header: frosted paper bar, current-section label (home only)
+// and a reading-progress line driven by a CSS scroll timeline.
+const path = Astro.url.pathname;
 const links = [
-  { href: '/#hall-of-fame', label: 'Recognition' },
-  { href: '/#projects', label: 'Projects' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/#contact', label: 'Contact' },
+  { href: '/#recognition', label: 'Recognition' },
+  { href: '/#tools', label: 'Tools' },
+  { href: '/#work', label: 'Work' },
+  { href: '/blog', label: 'Writing', keep: true },
+  { href: '/#contact', label: 'Contact', keep: true },
 ];
-
-const isDark = theme === 'dark';
 ---
 
-<header
-  class:list={[
-    'fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-md transition-colors',
-    isDark
-      ? 'bg-dark-bg/80 border-dark-border'
-      : 'bg-light-bg/80 border-light-border',
-  ]}
->
-  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-    <!-- Logo -->
-    <a
-      href="/"
-      id="logo-link"
-      class:list={[
-        'logo-glitch text-lg font-bold tracking-tight transition-colors',
-        isDark ? 'text-white' : 'text-light-text',
-      ]}
-    >
-      <span id="logo-text">harsh<span class:list={[isDark ? 'text-dark-muted' : 'text-light-muted']}>in</span><span class="text-primary-500">security</span></span>
-    </a>
-
-    <!-- Desktop Nav -->
-    <ul class="hidden items-center gap-2 md:flex">
-      {links.map(({ href, label }) => {
-        const isActive = href.startsWith('/#')
-          ? false
-          : currentPath.startsWith(href);
-        return (
-          <li>
-            <a
-              href={href}
-              data-nav-href={href}
-              class:list={[
-                'nav-link relative px-3 py-2 text-sm font-medium transition-colors',
-                isActive
-                  ? isDark
-                    ? 'text-white'
-                    : 'text-light-text'
-                  : isDark
-                    ? 'text-dark-muted hover:text-white'
-                    : 'text-light-muted hover:text-light-text',
-              ]}
-            >
-              {label}
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-
-    <!-- Mobile Menu Button -->
-    <button
-      id="mobile-menu-btn"
-      class:list={[
-        'flex items-center justify-center rounded-lg p-2 md:hidden',
-        isDark ? 'text-dark-muted hover:text-white' : 'text-light-muted hover:text-light-text',
-      ]}
-      aria-label="Toggle menu"
-    >
-      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-    </button>
-  </nav>
-
-  <!-- Mobile Menu -->
-  <div
-    id="mobile-menu"
-    class:list={[
-      'hidden border-t md:hidden',
-      isDark ? 'border-dark-border bg-dark-bg/95' : 'border-light-border bg-light-bg/95',
-    ]}
-  >
-    <ul class="space-y-1 px-6 py-4">
-      {links.map(({ href, label }) => (
-        <li>
-          <a
-            href={href}
-            class:list={[
-              'block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-              isDark
-                ? 'text-dark-muted hover:text-white hover:bg-white/5'
-                : 'text-light-muted hover:text-light-text hover:bg-gray-100',
-            ]}
-          >
-            {label}
-          </a>
-        </li>
+<header class="site-header">
+  <div class="rec-wrap bar">
+    <a class="rec-mark" href="/" aria-label="harshinsecurity, home">harsh<b>insecurity</b></a>
+    <p class="where" id="where" aria-hidden="true"></p>
+    <nav aria-label="Main">
+      {links.map(({ href, label, keep }) => (
+        <a
+          href={href}
+          class:list={[{ keep }]}
+          aria-current={href === '/blog' && path.startsWith('/blog') ? 'page' : undefined}
+        >{label}</a>
       ))}
-    </ul>
+    </nav>
   </div>
+  <div class="progress" aria-hidden="true"></div>
 </header>
 
-<style>
-  /* Active indicator: subtle dot below the link */
-  .nav-link.is-active {
-    color: white;
-  }
-  .nav-link.is-active::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--color-primary-500);
-  }
-
-  /* Light theme active */
-  :global(.bg-light-bg) .nav-link.is-active {
-    color: var(--color-light-text);
-  }
-</style>
-
 <script>
-  // Mobile menu toggle
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  btn?.addEventListener('click', () => {
-    menu?.classList.toggle('hidden');
-  });
-
-  // Scroll spy: highlight nav link matching visible section
-  const navLinks = document.querySelectorAll<HTMLAnchorElement>('a.nav-link[data-nav-href]');
-
-  const sectionMap: { id: string; href: string }[] = [
-    { id: 'contact', href: '/#contact' },
-    { id: 'blog-preview', href: '/blog' },
-    { id: 'projects', href: '/#projects' },
-    { id: 'hall-of-fame', href: '/#hall-of-fame' },
-  ];
-
-  function setActiveNav(href: string | null) {
-    navLinks.forEach((link) => {
-      const isTarget = href && link.dataset.navHref === href;
-      link.classList.toggle('is-active', !!isTarget);
-    });
-  }
-
-  // Only run scroll spy on homepage
-  if (window.location.pathname === '/') {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const match = sectionMap.find((s) => s.id === entry.target.id);
-            if (match) setActiveNav(match.href);
-          }
-        }
-      },
-      { threshold: 0.15, rootMargin: '-80px 0px -40% 0px' }
-    );
-
-    sectionMap.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    // Logo glitch on hover
-    const logoLink = document.getElementById('logo-link');
-    const logoText = document.getElementById('logo-text');
-    const logoTarget = 'harshinsecurity';
-    const glitchChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    const prefersRM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    logoLink?.addEventListener('mouseenter', () => {
-      if (prefersRM || !logoText) return;
-      let frame = 0;
-      const id = setInterval(() => {
-        logoText.textContent = logoTarget
-          .split('')
-          .map((char) => Math.random() > 0.4 ? glitchChars[Math.floor(Math.random() * glitchChars.length)] : char)
-          .join('');
-        frame++;
-        if (frame > 3) {
-          // Restore with color spans
-          logoText.textContent = '';
-          const t1 = document.createTextNode('harsh');
-          const t2 = document.createElement('span');
-          t2.className = 'text-dark-muted';
-          t2.textContent = 'in';
-          const t3 = document.createElement('span');
-          t3.className = 'text-primary-500';
-          t3.textContent = 'security';
-          logoText.appendChild(t1);
-          logoText.appendChild(t2);
-          logoText.appendChild(t3);
-          clearInterval(id);
-        }
-      }, 60);
-    });
-
-    // Clear active state when hero is visible (top of page)
-    const heroObserver = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) setActiveNav(null);
-      },
-      { threshold: 0.5 }
-    );
-    const heroEl = document.querySelector('section:first-of-type');
-    if (heroEl) heroObserver.observe(heroEl);
+  // Name the section in view (only the home page marks sections with data-name).
+  const where = document.getElementById('where');
+  const sections = document.querySelectorAll<HTMLElement>('[data-name]');
+  const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.site-header nav a')];
+  if (where && sections.length) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const name = (e.target as HTMLElement).dataset.name ?? '';
+        if (where.textContent === name) continue;
+        where.style.opacity = '0';
+        where.style.transform = 'translateY(-6px)';
+        setTimeout(() => {
+          where.textContent = name;
+          where.style.opacity = '1';
+          where.style.transform = 'none';
+        }, 150);
+        navLinks.forEach((a) =>
+          a.toggleAttribute('aria-current', a.getAttribute('href') === '/#' + e.target.id),
+        );
+      }
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach((s) => io.observe(s));
   }
 </script>

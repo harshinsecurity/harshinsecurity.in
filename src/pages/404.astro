@@ -2,20 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Page Not Found" description="The page you're looking for doesn't exist." theme="dark">
-  <div class="flex min-h-screen items-center justify-center px-6">
-    <div class="text-center">
-      <p class="text-8xl font-extrabold text-primary-500">404</p>
-      <h1 class="mt-4 text-2xl font-bold text-white">Page Not Found</h1>
-      <p class="mt-2 text-dark-muted">
-        The page you're looking for doesn't exist or has been moved.
-      </p>
-      <a
-        href="/"
-        class="mt-8 inline-flex items-center gap-2 rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-primary-500"
-      >
-        ← Back to Home
-      </a>
+<BaseLayout title="Page Not Found" description="The page you're looking for doesn't exist." theme="paper">
+  <div class="home">
+    <div class="rec-wrap">
+      <div class="hero" style="grid-template-columns:1fr;min-height:70vh;align-items:center">
+        <div>
+          <h1><span>404</span></h1>
+          <ul class="lines">
+            <li>This page doesn't exist, or it has moved.</li>
+          </ul>
+          <div class="ctas">
+            <a class="rec-btn primary" href="/">Go to the homepage</a>
+            <a class="rec-btn" href="/blog">Read my research</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </BaseLayout>

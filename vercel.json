@@ -9,5 +9,52 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/blog/posts/hacking-graphql-applications-part-1",
+      "destination": "/blog/graphql-security-part-1",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/hacking-graphql-applications-part-2",
+      "destination": "/blog/graphql-security-part-2",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/hacking-graphql-applications-part-3",
+      "destination": "/blog/graphql-security-part-2",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/everything-required-to-test-a-novel-oAuth-2.0-implementation.",
+      "destination": "/blog/oauth-exploitation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/what-is-gravity-part1",
+      "destination": "/blog/what-is-gravity-part-1",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/what-is-gravity-part2",
+      "destination": "/blog/what-is-gravity-part-2",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/the-quantum-threat-part1",
+      "destination": "/blog/quantum-threat-part-1",
+      "permanent": true
+    },
+    {
+      "source": "/blog/categories",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts",
+      "destination": "/blog",
+      "permanent": true
+    }
   ]
 }

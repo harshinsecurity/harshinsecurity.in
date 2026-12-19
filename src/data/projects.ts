@@ -6,45 +6,42 @@ export interface Project {
   featured: boolean;
 }
 
+// Languages follow each tool's own README (the old Astro data said Python for the Go tools).
 export const projects: Project[] = [
   {
     name: 'SentinelSSH',
     description:
-      'A fast, lightweight scanner for detecting CVE-2024-6387 (regreSSHion) vulnerability in OpenSSH servers.',
-    github: 'https://github.com/harshinsecurity/SentinelSSH',
-    tags: ['Python', 'CVE', 'SSH'],
+      'Finds OpenSSH servers vulnerable to regreSSHion (CVE-2024-6387) across large networks, fast enough to sweep whole ranges.',
+    github: 'https://github.com/harshinsecurity/sentinelssh',
+    tags: ['Go', 'OpenSSH'],
     featured: true,
   },
   {
     name: 'Resolver',
-    description:
-      'DNS resolution tool built for reconnaissance and security testing workflows.',
-    github: 'https://github.com/harshinsecurity/Resolver',
-    tags: ['Go', 'DNS', 'Recon'],
-    featured: true,
-  },
-  {
-    name: 'One Liner',
-    description:
-      'Curated collection of one-liner commands for bug bounty hunting and penetration testing.',
-    github: 'https://github.com/harshinsecurity/OneLiner',
-    tags: ['Bash', 'Bug Bounty'],
+    description: 'Concurrent DNS resolver for recon, with flexible input and output formats.',
+    github: 'https://github.com/harshinsecurity/resolver',
+    tags: ['Go'],
     featured: true,
   },
   {
     name: 'MantraMatch',
-    description:
-      'API key detection and validation tool for identifying exposed secrets in codebases.',
+    description: 'Identifies which service an unknown API key belongs to, and checks whether it still works.',
     github: 'https://github.com/harshinsecurity/MantraMatch',
-    tags: ['Python', 'API Security'],
+    tags: ['Go'],
+    featured: true,
+  },
+  {
+    name: 'One Liner',
+    description: 'Recon one-liners from well-known hunters, each explained for newer hunters.',
+    github: 'https://github.com/harshinsecurity/one_liner',
+    tags: ['Bash'],
     featured: true,
   },
   {
     name: 'xploitfree-scanner',
-    description:
-      'Web application vulnerability scanner for common security misconfigurations and flaws.',
+    description: 'Runs several web scanners together and correlates what they find.',
     github: 'https://github.com/harshinsecurity/xploitfree-scanner',
-    tags: ['Python', 'Web Security'],
+    tags: ['Python'],
     featured: false,
   },
 ];
