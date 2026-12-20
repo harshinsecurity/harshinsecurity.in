@@ -1,4 +1,6 @@
 ---
+// Topic filter. Topics with two or more posts are shown; one-off tags fold
+// into "More topics" so the row stays short as the blog grows.
 import { slugify } from '../../utils/slugify';
 
 interface Props {
@@ -7,17 +9,29 @@ interface Props {
 }
 
 const { tags, activeTag } = Astro.props;
+const main = tags.filter((t) => t.count > 1 || t.name === activeTag);
+const more = tags.filter((t) => !main.includes(t));
 ---
 
 <nav aria-label="Topics">
   <ul class="topics">
     <li><a href="/blog" aria-current={!activeTag ? 'page' : undefined}>All</a></li>
-    {tags.map((t) => (
+    {main.map((t) => (
       <li>
         <a href={`/blog/tag/${slugify(t.name)}`} aria-current={activeTag === t.name ? 'page' : undefined}>
           {t.name}<small>{t.count}</small>
         </a>
       </li>
     ))}
+    {more.length > 0 && (
+      <li class="more-topics">
+        <details>
+          <summary>{more.length} more topics</summary>
+          <ul>
+            {more.map((t) => <li><a href={`/blog/tag/${slugify(t.name)}`}>{t.name}</a></li>)}
+          </ul>
+        </details>
+      </li>
+    )}
   </ul>
 </nav>

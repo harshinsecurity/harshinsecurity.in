@@ -9,6 +9,14 @@ export interface Project {
 // Languages follow each tool's own README (the old Astro data said Python for the Go tools).
 export const projects: Project[] = [
   {
+    name: 'RedBot',
+    description:
+      'Red-teams AI agents with adaptive multi-turn attacks, intercepts the API calls they make, and flags every action that breaks your policy. Maps findings to the OWASP LLM Top 10 and MITRE ATLAS, and fails CI builds with SARIF reports.',
+    github: 'https://github.com/harshinsecurity/redbot',
+    tags: ['Python', 'AI agents'],
+    featured: true,
+  },
+  {
     name: 'SentinelSSH',
     description:
       'Finds OpenSSH servers vulnerable to regreSSHion (CVE-2024-6387) across large networks, fast enough to sweep whole ranges.',

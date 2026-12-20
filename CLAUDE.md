@@ -11,6 +11,9 @@ Astro 6 static site (Tailwind 4) for Harsh Kumar's portfolio and blog. `npm run 
 - Fonts: IBM Plex Sans, Sans Condensed (display) and Mono, self-hosted via @fontsource (latin subset) and imported in `BaseLayout`; the hero display and body weights are preloaded. No Google Fonts request.
 
 ## Content
+- Homepage order: hero + record card, What I work on (AI agent security first), Recognition, Credited disclosures, Writing by series (dark band), Tools, Where I've worked.
+- Disclosures: `src/data/disclosures.ts` (status published / pending / reported; `advisoryRecord` points to github.com/harshinsecurity/security-advisories, keep its totals in sync). Series grouping: `src/utils/collections.ts` (shelves, blurbs). Home motion: `src/scripts/home.ts` (reveal, CVE id decrypt on hover, series cover peek), shipped as a file so the CSP needs no new hash.
+- Header tucks away on scroll down (Header.astro script); footer has a "Now" line.
 - Hall of Fame: `src/data/hallOfFame.ts`. Tools: `src/data/projects.ts` (first entry is shown large). Posts: `src/content/blog/*.mdx`; the homepage reads series names from frontmatter.
 - Old Next.js blog URLs (`/blog/posts/...`) redirect via `netlify.toml` (live host), `vercel.json` and `astro.config.mjs` `redirects`. Keep all three in sync when adding posts with legacy links.
 

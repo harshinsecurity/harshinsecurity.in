@@ -31,9 +31,11 @@ const year = new Date().getFullYear();
           </ul>
         </div>
         <div>
+          <h3>Now</h3>
+          <p>Security researcher at Simbian, specialising in AI agent security.</p>
           {latest && (
             <>
-              <h3>Latest writeup</h3>
+              <h3 class="gap">Latest writeup</h3>
               <p><a href={`/blog/${latest.id}`}>{latest.data.title}</a></p>
             </>
           )}
