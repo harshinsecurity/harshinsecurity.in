@@ -16,11 +16,12 @@ Astro 6 static site (Tailwind 4) for Harsh Kumar's portfolio and blog. `npm run 
 
 ## Blog authoring
 - Editor: Sveltia CMS self-hosted at `public/admin/` (pinned 5.12.0, `cms/` holds the npm dist JS). Config `public/admin/config.yml`; its fields must match `src/content.config.ts`. Media goes to `public/images/blog/`.
+- Sign-in: "Sign In with GitHub" uses our own Vercel functions `api/auth.js` (redirect to GitHub with a state cookie, scope `public_repo`) and `api/callback.js` (code-for-token swap, then the Decap/Sveltia `authorization:github:success:` postMessage to this origin only). They need `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` env vars on the Vercel project (GitHub OAuth app, callback `https://harshinsecurity.in/api/callback`). The token sign-in stays as a fallback.
 - `src/content/blog/_TEMPLATE.md` is the copy-me template; files starting with `_` are ignored by the content loader.
 - README.md is the plain-language writing guide for Harsh. Keep it in sync with the schema.
 
 ## Security headers
-- `vercel.json` sets HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP, X-Frame-Options and a CSP on every page except `/admin` (the editor needs unpkg and the GitHub API).
+- `vercel.json` sets HSTS, nosniff, Referrer-Policy and Permissions-Policy everywhere; CSP, X-Frame-Options and COOP `same-origin` on every page except `/admin` (the editor needs unpkg and the GitHub API) and `/api/` (functions set their own CSP). `/admin` gets COOP `same-origin-allow-popups` so the GitHub sign-in popup can report back.
 - CSP `script-src` is `'self'` plus one hash: the inline `document.documentElement.classList.add("js")` in `BaseLayout`. If you change that line, update the hash. All other scripts ship as files (`vite.build.assetsInlineLimit: 0`), so never add another `is:inline` script without hashing it.
 - `style-src` allows `'unsafe-inline'` because Shiki colours code tokens with style attributes.
 

@@ -1,12 +1,16 @@
 # Blog editor at https://harshinsecurity.in/admin
-# Sign in with a GitHub token (fine-grained, this repo only, Contents: read and write).
+# Sign in with GitHub (OAuth app via api/ on Vercel) or a fine-grained token (this repo only, Contents: read and write).
 # Publishing commits to main; Vercel deploys it in about a minute.
 backend:
   name: github
   repo: harshinsecurity/harshinsecurity.in
   branch: main
-  # Only the token sign-in works here (no OAuth server), so hide the GitHub OAuth button.
-  auth_methods: [token]
+  # "Sign In with GitHub" goes through our own Vercel functions (api/auth.js, api/callback.js).
+  # The token sign-in stays as a fallback.
+  base_url: https://harshinsecurity.in
+  auth_endpoint: api/auth
+  auth_methods: [oauth, token]
+  auth_scope: public_repo
   commit_messages:
     create: "Add post: {{slug}}"
     update: "Update post: {{slug}}"

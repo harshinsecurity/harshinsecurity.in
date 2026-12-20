@@ -7,10 +7,9 @@ Harsh Kumar's portfolio and blog. Astro static site, hosted on Vercel. Every pus
 ### The easy way: the editor at /admin
 
 1. Open **https://harshinsecurity.in/admin**.
-2. The first time, press **Sign In Using Access Token** (the only button there) and paste a GitHub token
-   (create one at github.com → Settings → Developer settings → Fine-grained tokens:
-   repository `harshinsecurity/harshinsecurity.in` only, permission **Contents: Read and write**).
-   The editor remembers it in this browser.
+2. Press **Sign In with GitHub** and approve. That's it; the editor remembers you in this browser.
+   (Fallback: **Sign In Using Access Token** with a fine-grained token for
+   `harshinsecurity/harshinsecurity.in` only, permission **Contents: Read and write**.)
 3. Click **New Post**. Fill in the title and short description, then write.
    Paste or drag images straight into the post.
 4. Leave **Draft** on while you work and press **Save** as often as you like. Drafts never show on the site.
