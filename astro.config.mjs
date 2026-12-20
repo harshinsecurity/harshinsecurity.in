@@ -36,7 +36,7 @@ export default defineConfig({
   redirects: {
     '/blog/posts/hacking-graphql-applications-part-1': '/blog/graphql-security-part-1',
     '/blog/posts/hacking-graphql-applications-part-2': '/blog/graphql-security-part-2',
-    '/blog/posts/hacking-graphql-applications-part-3': '/blog/graphql-security-part-2',
+    '/blog/posts/hacking-graphql-applications-part-3': '/blog/graphql-security-part-3',
     '/blog/posts/what-is-gravity-part1': '/blog/what-is-gravity-part-1',
     '/blog/posts/what-is-gravity-part2': '/blog/what-is-gravity-part-2',
     '/blog/posts/the-quantum-threat-part1': '/blog/quantum-threat-part-1',

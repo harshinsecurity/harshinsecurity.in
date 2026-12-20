@@ -25,7 +25,7 @@
 
 [[redirects]]
   from = "/blog/posts/hacking-graphql-applications-part-3"
-  to = "/blog/graphql-security-part-2"
+  to = "/blog/graphql-security-part-3"
   status = 301
   force = true
 

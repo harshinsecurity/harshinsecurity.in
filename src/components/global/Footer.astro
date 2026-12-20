@@ -1,6 +1,6 @@
 ---
 // Site-wide footer: the page turns to ink. Holds the contact ask (id="contact"),
-// links, local time, latest post and the harshinsecurity wordmark.
+// links, latest post and the harshinsecurity wordmark.
 import { getCollection } from 'astro:content';
 import { socials } from '../../data/socials';
 
@@ -31,11 +31,9 @@ const year = new Date().getFullYear();
           </ul>
         </div>
         <div>
-          <h3>My local time</h3>
-          <p id="clock">India (IST)</p>
           {latest && (
             <>
-              <h3 style="margin-top:22px">Latest writeup</h3>
+              <h3>Latest writeup</h3>
               <p><a href={`/blog/${latest.id}`}>{latest.data.title}</a></p>
             </>
           )}
@@ -62,13 +60,6 @@ const year = new Date().getFullYear();
     }
     setTimeout(() => { if (out) out.textContent = ''; }, 2200);
   });
-
-  // Local time in India
-  const clock = document.getElementById('clock');
-  const fmt = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' });
-  const tick = () => { if (clock) clock.textContent = `${fmt.format(new Date())} in India (IST)`; };
-  tick();
-  setInterval(tick, 30000);
 
   // Fit the wordmark to the column, then draw its redaction block in on arrival
   const wm = document.querySelector<HTMLElement>('.site-footer .wordmark');

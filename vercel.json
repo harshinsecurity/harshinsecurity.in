@@ -88,7 +88,7 @@
     },
     {
       "source": "/blog/posts/hacking-graphql-applications-part-3",
-      "destination": "/blog/graphql-security-part-2",
+      "destination": "/blog/graphql-security-part-3",
       "permanent": true
     },
     {
