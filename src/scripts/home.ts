@@ -45,7 +45,7 @@ if (!still && finePointer) {
 
 // Writing: on desktop, the series' cover follows the pointer while you hover it.
 const peek = document.querySelector<HTMLElement>('.home .peek');
-const peekImg = peek?.querySelector('img');
+const peekImg = peek ? (peek.querySelector('img') ?? peek.appendChild(Object.assign(document.createElement('img'), { alt: '' }))) : null;
 if (peek && peekImg && finePointer && !still) {
   let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
   const loop = () => {

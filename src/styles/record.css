@@ -161,6 +161,7 @@ html { scroll-padding-top: 80px; }
 .home .ledger div { display: flex; justify-content: space-between; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 16px; }
 .home .more { margin-top: 20px; color: var(--soft); font-size: 15px; }
 .home .more b { color: var(--ink); font-weight: 600; }
+.home .more a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 @media (max-width: 720px) { .home .ledger { grid-template-columns: 1fr 1fr; column-gap: 20px; } .home .big3 div + div { padding-left: 14px; } }
 
 .home .timeline { list-style: none; border-top: 2px solid var(--ink); padding: 0; margin: 0; }
@@ -211,6 +212,7 @@ html { scroll-padding-top: 80px; }
 .site-footer .copied { font: 400 13px var(--mono); color: #8fa3ff; min-width: 6ch; }
 .site-footer .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; font-size: 15px; }
 .site-footer h3 { font: 400 13px var(--mono); color: #8b919b; margin: 0 0 10px; }
+.site-footer h3.gap { margin-top: 22px; }
 .site-footer .meta ul { list-style: none; display: grid; gap: 6px; padding: 0; margin: 0; }
 .site-footer .meta a { text-decoration: none; color: #d7dae0; transition: color .15s; }
 .site-footer .meta a:hover { color: #fff; }

@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { hallOfFame } from '../data/hallOfFame';
 import { projects } from '../data/projects';
-import { disclosures } from '../data/disclosures';
+import { disclosures, advisoryRecord } from '../data/disclosures';
 import { collect, blurb } from '../utils/collections';
 import { sized } from '../utils/images.mjs';
 
@@ -23,28 +23,30 @@ const partTitle = (p: (typeof posts)[number]) => {
 };
 
 const [lead, ...restTools] = projects;
-const published = disclosures.filter((d) => d.status === 'published').length;
 
-// The three sides of the job, each with its evidence.
+// The three sides of the job, each with its evidence. AI agent security leads: it is where Harsh's work is now.
 const work = [
   {
-    name: 'Offensive security',
-    text: 'I find and report vulnerabilities in web apps, REST and GraphQL APIs, OAuth and SSO sign-in, cloud and Kubernetes setups, and open-source libraries. Business logic and access control are where I find the most.',
+    name: 'AI agent security',
+    text: 'Agents now hold API keys, run shells and act for their users, so I test what an agent does, not only what it says. I find vulnerabilities in the platforms that run agents, from prompt injection to SSRF that leaks the operator\'s model key. I built RedBot, an open-source agent red-teaming tool that beat 7 of the 8 levels of Lakera\'s Gandalf. At Simbian I own the attack methodology and the evaluations behind its offensive security agents.',
     proof: [
-      { label: '100+ programs thanked', href: '#recognition' },
-      { label: `${disclosures.length} CVEs and advisories`, href: '#disclosures' },
+      { label: `${advisoryRecord.aiTotal} advisories in AI agent platforms`, href: advisoryRecord.url },
+      { label: 'RedBot', href: 'https://github.com/harshinsecurity/redbot' },
+    ],
+  },
+  {
+    name: 'Offensive security',
+    text: 'Hands-on research across web apps, REST and GraphQL APIs, OAuth and SSO, cloud and Kubernetes, and open-source code, with access control and business logic as my specialty. My reports have been credited by more than 100 programs, including Apple, Google and GitLab, and I am a top 10 researcher on Mozilla\'s HackerOne program.',
+    proof: [
+      { label: '100+ programs', href: '#recognition' },
+      { label: 'CVEs and advisories', href: '#disclosures' },
       link('graphql-security-part-1') && { label: 'GraphQL series', href: link('graphql-security-part-1') },
       link('oauth-exploitation') && { label: 'OAuth guide', href: link('oauth-exploitation') },
     ].filter(Boolean) as { label: string; href: string }[],
   },
   {
-    name: 'AI agent security',
-    text: 'At Simbian I own the methodology behind its offensive security agents: the attack taxonomies and playbooks they exploit from, and the evaluations that score them against the OWASP Top 10, API Top 10 and LLM Top 10. I also red-team LLM apps for prompt injection, jailbreaks and tool misuse.',
-    proof: [{ label: 'Zero-days surfaced by agents, disclosed', href: '#disclosures' }],
-  },
-  {
     name: 'Product security',
-    text: 'At Tekion I led security for ARC, its flagship automotive retail cloud: architecture reviews, threat models, code review and pentests, plus a CI/CD security gate with SAST, DAST and detection as code that cut vulnerabilities reaching deployment by 40%.',
+    text: 'At Tekion I led security for ARC, its flagship automotive retail cloud: architecture reviews, threat models of its ML pipelines and LLM features, code review, pentests and the bug bounty program. I also built a CI/CD security gate with SAST, DAST and detection as code that cut vulnerabilities reaching production by 40%.',
     proof: [{ label: 'Tools I built', href: '#tools' }],
   },
 ];
@@ -53,7 +55,7 @@ const work = [
 
 <BaseLayout
   title="Harsh Kumar — Security Researcher"
-  description="Security researcher at Simbian, working on offensive AI agents. Credited with CVEs in GitLab and others, and thanked by Apple, Google, Microsoft and 100+ security teams."
+  description="Security researcher at Simbian, specialising in AI agent security. Credited advisories in AI agent platforms, a GitLab CVE, and thanks from Apple, Google and 100+ security teams."
   theme="paper"
 >
   <div class="home">
@@ -63,7 +65,7 @@ const work = [
         <div>
           <h1><span>Harsh</span><span>Kumar</span></h1>
           <ul class="lines">
-            <li>Security researcher at Simbian, working on offensive AI agents.</li>
+            <li>Security researcher at Simbian, specialising in AI agent security.</li>
             <li>Thanked by <em>Apple, Google, Microsoft</em> and 100+ security teams.</li>
             <li>I break systems to make them unbreakable.</li>
           </ul>
@@ -77,7 +79,7 @@ const work = [
           <dl>
             <dt>Now</dt><dd>Researcher, Simbian</dd>
             <dt>Hall of Fame</dt><dd>100+ programs</dd>
-            <dt>CVEs and advisories</dt><dd>{published} published, {disclosures.length - published} pending</dd>
+            <dt>CVEs and advisories</dt><dd>2 CVEs, {advisoryRecord.total} advisories</dd>
             <dt>Mozilla on HackerOne</dt><dd>Top 10 researcher</dd>
             <dt>Experience</dt><dd>5+ years</dd>
           </dl>
@@ -89,7 +91,7 @@ const work = [
     <!-- 2. What I work on -->
     <section id="focus" data-name="Work I do">
       <div class="rec-wrap shead">
-        <div><h3>What I work on</h3><p class="lede">Finding vulnerabilities, securing products, and teaching AI agents to do both.</p></div>
+        <div><h3>What I work on</h3><p class="lede">Attacking AI agents, finding the bugs that matter in real products, and building what catches them next time.</p></div>
         <ol class="sides rise">
           {work.map((w) => (
             <li>
@@ -123,8 +125,8 @@ const work = [
     <!-- 4. Disclosures -->
     <section id="disclosures" data-name="Disclosures">
       <div class="rec-wrap shead">
-        <div><h3>Credited disclosures</h3><p class="lede">CVEs and advisories with my name on them. More are in coordinated disclosure with vendors.</p></div>
-        <ol class="cves rise">
+        <div><h3>Credited disclosures</h3><p class="lede">CVEs and advisories with my name on them, most of them in AI agent platforms. More are in coordinated disclosure with vendors.</p></div>
+        <div class="rise"><ol class="cves">
           {disclosures.map((d) => {
             const Tag = d.url ? 'a' : 'div';
             return (
@@ -139,6 +141,8 @@ const work = [
             );
           })}
         </ol>
+        <p class="more"><a href={advisoryRecord.url}>Read the full advisory record</a>: {advisoryRecord.total} advisories with root cause, impact and CVSS for each.</p>
+        </div>
       </div>
     </section>
 
@@ -174,13 +178,13 @@ const work = [
         </div>
         <a class="all" href="/blog">Browse all writing, by date and topic</a>
       </div>
-      <div class="peek" aria-hidden="true"><img alt="" /></div>
+      <div class="peek" aria-hidden="true"></div>
     </section>
 
     <!-- 6. Tools -->
     <section id="tools" data-name="Tools">
       <div class="rec-wrap shead">
-        <div><h3>Tools I've open-sourced</h3><p class="lede">Small, fast tools I built for my own hunting and released.</p></div>
+        <div><h3>Tools I've open-sourced</h3><p class="lede">Tools I built for my own research, from agent red-teaming to recon.</p></div>
         <div class="rise">
           <a class="lead-tool" href={lead.github}>
             <span class="tag">{lead.tags.join(', ')}</span>
