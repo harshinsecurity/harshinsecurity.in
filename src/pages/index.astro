@@ -3,34 +3,57 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { hallOfFame } from '../data/hallOfFame';
 import { projects } from '../data/projects';
+import { disclosures } from '../data/disclosures';
+import { collect, blurb } from '../utils/collections';
+import { sized } from '../utils/images.mjs';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const month = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+const month = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 const major = hallOfFame.filter((h) => h.tier === 'major');
 const others = hallOfFame.filter((h) => h.tier === 'standard');
+const shelves = collect(posts);
+const link = (id: string) => posts.find((p) => p.id === id) ? `/blog/${id}` : null;
 
-const graphql = posts
-  .filter((p) => p.data.series?.name === 'Hacking GraphQL Applications')
-  .sort((a, b) => a.data.series!.part - b.data.series!.part);
-const graphqlTotal = graphql[0]?.data.series?.total ?? graphql.length;
-const oauth = posts.find((p) => p.id === 'oauth-exploitation');
-const curious = posts.filter((p) => ['Physics', 'Security'].includes(p.data.category) && !p.data.tags.includes('graphql'));
+// A part's own subtitle, or its description when the title is just "Series: Part N".
+const partTitle = (p: (typeof posts)[number]) => {
+  const t = p.data.title.replace(/^.*?Part \d+\s*[:.–—-]?\s*/i, '').trim();
+  return t && !/^part \d+$/i.test(t) ? t : p.data.description;
+};
 
 const [lead, ...restTools] = projects;
+const published = disclosures.filter((d) => d.status === 'published').length;
 
-const focus = [
-  { name: 'Web applications', text: 'Access control, injection and business logic flaws in the apps people use every day.', link: null },
-  { name: 'APIs and GraphQL', text: 'Introspection, hidden endpoints and authorization gaps in single-endpoint APIs.', link: graphql[0] ? { href: `/blog/${graphql[0].id}`, label: 'Read the GraphQL series' } : null },
-  { name: 'OAuth and sign-in', text: 'Redirect URIs, state handling and token leaks in authorization code flows.', link: oauth ? { href: `/blog/${oauth.id}`, label: 'Read the OAuth guide' } : null },
-  { name: 'AI and LLM apps', text: 'Prompt injection and data exposure in products built on language models.', link: null },
+// The three sides of the job, each with its evidence.
+const work = [
+  {
+    name: 'Offensive security',
+    text: 'I find and report vulnerabilities in web apps, REST and GraphQL APIs, OAuth and SSO sign-in, cloud and Kubernetes setups, and open-source libraries. Business logic and access control are where I find the most.',
+    proof: [
+      { label: '100+ programs thanked', href: '#recognition' },
+      { label: `${disclosures.length} CVEs and advisories`, href: '#disclosures' },
+      link('graphql-security-part-1') && { label: 'GraphQL series', href: link('graphql-security-part-1') },
+      link('oauth-exploitation') && { label: 'OAuth guide', href: link('oauth-exploitation') },
+    ].filter(Boolean) as { label: string; href: string }[],
+  },
+  {
+    name: 'AI agent security',
+    text: 'At Simbian I own the methodology behind its offensive security agents: the attack taxonomies and playbooks they exploit from, and the evaluations that score them against the OWASP Top 10, API Top 10 and LLM Top 10. I also red-team LLM apps for prompt injection, jailbreaks and tool misuse.',
+    proof: [{ label: 'Zero-days surfaced by agents, disclosed', href: '#disclosures' }],
+  },
+  {
+    name: 'Product security',
+    text: 'At Tekion I led security for ARC, its flagship automotive retail cloud: architecture reviews, threat models, code review and pentests, plus a CI/CD security gate with SAST, DAST and detection as code that cut vulnerabilities reaching deployment by 40%.',
+    proof: [{ label: 'Tools I built', href: '#tools' }],
+  },
 ];
 ---
 
+
 <BaseLayout
   title="Harsh Kumar — Security Researcher"
-  description="Product security engineer at Tekion. Thanked by Apple, Google, Microsoft and 100+ security teams. Research on web, API, OAuth and AI security."
+  description="Security researcher at Simbian, working on offensive AI agents. Credited with CVEs in GitLab and others, and thanked by Apple, Google, Microsoft and 100+ security teams."
   theme="paper"
 >
   <div class="home">
@@ -40,7 +63,7 @@ const focus = [
         <div>
           <h1><span>Harsh</span><span>Kumar</span></h1>
           <ul class="lines">
-            <li>Product security engineer at Tekion.</li>
+            <li>Security researcher at Simbian, working on offensive AI agents.</li>
             <li>Thanked by <em>Apple, Google, Microsoft</em> and 100+ security teams.</li>
             <li>I break systems to make them unbreakable.</li>
           </ul>
@@ -52,17 +75,36 @@ const focus = [
         <aside class="record" aria-label="Summary">
           <h2>Researcher record <span>HK-2026</span></h2>
           <dl>
+            <dt>Now</dt><dd>Researcher, Simbian</dd>
             <dt>Hall of Fame</dt><dd>100+ programs</dd>
-            <dt>Experience</dt><dd>5+ years in application security</dd>
-            <dt>Bug bounty</dt><dd>Since 2018</dd>
-            <dt>Open source</dt><dd>{projects.length} security tools</dd>
+            <dt>CVEs and advisories</dt><dd>{published} published, {disclosures.length - published} pending</dd>
+            <dt>Mozilla on HackerOne</dt><dd>Top 10 researcher</dd>
+            <dt>Experience</dt><dd>5+ years</dd>
           </dl>
           <span class="stamp" aria-hidden="true">DISCLOSED</span>
         </aside>
       </div>
     </div>
 
-    <!-- 2. Recognition -->
+    <!-- 2. What I work on -->
+    <section id="focus" data-name="Work I do">
+      <div class="rec-wrap shead">
+        <div><h3>What I work on</h3><p class="lede">Finding vulnerabilities, securing products, and teaching AI agents to do both.</p></div>
+        <ol class="sides rise">
+          {work.map((w) => (
+            <li>
+              <h4><span>{w.name}</span></h4>
+              <p>{w.text}</p>
+              <ul class="proof">
+                {w.proof.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. Recognition -->
     <section id="recognition" data-name="Recognition">
       <div class="rec-wrap shead">
         <div><h3>Security teams that have thanked me</h3><p class="lede">Hall of Fame credits for vulnerabilities I found and reported responsibly.</p></div>
@@ -73,49 +115,69 @@ const focus = [
           <div class="ledger">
             {others.map((h) => <div>{h.company}<span>{h.year}</span></div>)}
           </div>
-          <p class="more"><b>And more than 80 other programs</b> on HackerOne, Bugcrowd, Intigriti and YesWeHack.</p>
+          <p class="more"><b>And more than 80 other programs</b> on HackerOne, Bugcrowd, Intigriti and YesWeHack, including a top 10 spot on Mozilla's program.</p>
         </div>
       </div>
     </section>
 
-    <!-- 3. Focus -->
-    <section id="focus" data-name="Focus">
+    <!-- 4. Disclosures -->
+    <section id="disclosures" data-name="Disclosures">
       <div class="rec-wrap shead">
-        <div><h3>What I test</h3><p class="lede">The kinds of systems I spend my hunting time on.</p></div>
-        <ul class="focus rise">
-          {focus.map((f) => (
-            <li>
-              <h4>{f.name}</h4>
-              <p>{f.text}</p>
-              {f.link && <a href={f.link.href}>{f.link.label}</a>}
-            </li>
-          ))}
-        </ul>
+        <div><h3>Credited disclosures</h3><p class="lede">CVEs and advisories with my name on them. More are in coordinated disclosure with vendors.</p></div>
+        <ol class="cves rise">
+          {disclosures.map((d) => {
+            const Tag = d.url ? 'a' : 'div';
+            return (
+              <li>
+                <Tag class="cve" data-pending={d.status === 'pending' ? '' : undefined} href={d.url} target={d.url ? '_blank' : undefined} rel={d.url ? 'noopener' : undefined}>
+                  <code class="id" data-text={d.id}>{d.id}</code>
+                  <b>{d.product}</b>
+                  <p>{d.issue}</p>
+                  <span class="sev">{d.status === 'pending' ? 'Pending' : d.severity ?? 'Published'}</span>
+                </Tag>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
 
-    <!-- 4. Featured research: scale changes here -->
-    {graphql.length > 0 && (
-      <section id="research" data-name="Research" class="feature">
-        <div class="rec-wrap">
-          <h3>Hacking GraphQL applications</h3>
-          <p class="feature-intro">A series on testing GraphQL, from building a lab to finding endpoints that hide when introspection is off. {graphql.length} of {graphqlTotal} parts are out.</p>
-          <ol class="parts rise">
-            {graphql.map((p) => (
-              <li>
-                <a href={`/blog/${p.id}`}>
-                  <span class="num">Part {p.data.series!.part}</span>
-                  <b>{p.data.description}</b>
-                  <span class="when">{month(p.data.pubDate)}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
+    <!-- 5. Writing, grouped by series: scale changes here -->
+    <section id="research" data-name="Writing" class="feature">
+      <div class="rec-wrap">
+        <h3>Writing, by series</h3>
+        <p class="feature-intro">Every post in one place, grouped so you can read a series in order. {posts.length} posts so far.</p>
+        <div class="shelves">
+          {['Security research', 'Beyond security'].map((shelf) => (
+            <div class="shelf">
+              <h4>{shelf}<small>{shelves.filter((c) => c.shelf === shelf).reduce((n, c) => n + c.posts.length, 0)} posts</small></h4>
+              <ol class="vols rise">
+                {shelves.filter((c) => c.shelf === shelf).map((c) => (
+                  <li class="vol" data-cover={c.first.data.coverImage ? sized(c.first.data.coverImage, 640) : undefined}>
+                    <div class="vol-head">
+                      <h5>{c.posts.length > 1 || c.total > 1 ? c.name : <a href={`/blog/${c.first.id}`}>{c.name}</a>}</h5>
+                      <span class="count">{c.total > 1 ? `${c.posts.length} of ${c.total} parts` : month(c.first.data.pubDate)}</span>
+                    </div>
+                    <p>{blurb(c)}</p>
+                    {(c.posts.length > 1 || c.total > 1) && (
+                      <ol class="vparts">
+                        {c.posts.map((p) => (
+                          <li><a href={`/blog/${p.id}`}><span class="n">Part {p.data.series?.part}</span><span class="t">{partTitle(p)}</span><span class="d">{month(p.data.pubDate)}</span></a></li>
+                        ))}
+                      </ol>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
         </div>
-      </section>
-    )}
+        <a class="all" href="/blog">Browse all writing, by date and topic</a>
+      </div>
+      <div class="peek" aria-hidden="true"><img alt="" /></div>
+    </section>
 
-    <!-- 5. Tools -->
+    <!-- 6. Tools -->
     <section id="tools" data-name="Tools">
       <div class="rec-wrap shead">
         <div><h3>Tools I've open-sourced</h3><p class="lede">Small, fast tools I built for my own hunting and released.</p></div>
@@ -134,62 +196,20 @@ const focus = [
       </div>
     </section>
 
-    <!-- 6. Work -->
-    <section id="work" data-name="Work">
+    <!-- 7. Work history -->
+    <section id="work" data-name="Experience">
       <div class="rec-wrap shead">
         <div><h3>Where I've worked</h3><p class="lede">Building defences by day, hunting bugs by night.</p></div>
         <ol class="timeline rise" reversed>
-          <li><span class="when">2023 to now</span><div><b>Product Security Engineer, Tekion</b><p>Threat modeling, security automation and the product security review process.</p></div></li>
-          <li><span class="when">2022</span><div><b>Security Services Associate, Synopsys</b><p>Security assessments across sectors, including VAPT for a Fortune 500 telecom company.</p></div></li>
-          <li><span class="when">2021 to 2022</span><div><b>Security Engineer Intern, Network Intelligence</b></div></li>
-          <li><span class="when">2018 to now</span><div><b>Independent security researcher</b><p>Bug bounty on HackerOne, Bugcrowd, Intigriti and YesWeHack.</p></div></li>
+          <li><span class="when">Nov 2025 to now</span><div><b>Security Researcher, Simbian</b><span class="now">Now</span><p>Methodology, attack data and evaluations for offensive security agents covering web, API, network, supply chain and red teaming. I validate and disclose the zero-days they surface.</p></div></li>
+          <li><span class="when">2023 to 2025</span><div><b>Product Security Engineer, Tekion</b><p>Led end-to-end security for ARC: architecture, threat modeling, code review, pentesting and the bug bounty program. Threat-modeled its ML pipelines and LLM features.</p></div></li>
+          <li><span class="when">2022</span><div><b>Security Services Associate, Synopsys</b><p>VAPT, SAST, DAST and API testing for Fortune 500 clients, including AI-enabled platforms.</p></div></li>
+          <li><span class="when">2021 to 2022</span><div><b>Security Engineer Intern, Network Intelligence</b><p>Vulnerability research across web, mobile and cloud.</p></div></li>
+          <li><span class="when">2019 to now</span><div><b>Independent security researcher</b><p>Bug bounty on HackerOne, Bugcrowd, Intigriti and YesWeHack.</p></div></li>
         </ol>
-      </div>
-    </section>
-
-    <!-- 7. Curiosity -->
-    {curious.length > 0 && (
-      <section id="curiosity" data-name="Curiosity">
-        <div class="rec-wrap shead">
-          <div><h3>Outside the bug hunt</h3><p class="lede">I also write about physics and the future of cryptography.</p></div>
-          <ul class="curious rise">
-            {curious.map((p) => (
-              <li><a href={`/blog/${p.id}`}><span class="when">{p.data.category}</span><b>{p.data.title}</b><small>{p.data.description}</small></a></li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )}
-
-    <!-- 8. Every post, by name -->
-    <section id="writing" data-name="Writing">
-      <div class="rec-wrap shead">
-        <div><h3>Everything I've written</h3><p class="lede">Notes from what I'm learning, written up as I go.</p></div>
-        <div>
-          <ul class="rows posts rise">
-            {posts.map((p) => (
-              <li><a href={`/blog/${p.id}`}><span class="when">{month(p.data.pubDate)}</span><div><b>{p.data.title}</b><small>{p.data.series ? `${p.data.series.name}, part ${p.data.series.part}` : p.data.category}</small></div></a></li>
-            ))}
-          </ul>
-          <a class="all" href="/blog">Browse by topic</a>
-        </div>
       </div>
     </section>
   </div>
 </BaseLayout>
 
-<script>
-  // Reveal on scroll: headings un-redact, groups rise in with a short stagger.
-  const rv = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      const t = e.target as HTMLElement;
-      [...t.querySelectorAll<HTMLElement>(':scope > *, li, .ledger > div')].forEach((c, i) => {
-        c.style.transitionDelay = `${Math.min(i * 45, 600)}ms`;
-      });
-      t.classList.add('in');
-      rv.unobserve(t);
-    }
-  }, { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.home h3, .home .rise').forEach((el) => rv.observe(el));
-</script>
+<script src="../scripts/home.ts"></script>

@@ -3,9 +3,9 @@
 // and a reading-progress line driven by a CSS scroll timeline.
 const path = Astro.url.pathname;
 const links = [
-  { href: '/#recognition', label: 'Recognition' },
+  { href: '/#focus', label: 'Work' },
+  { href: '/#disclosures', label: 'Disclosures' },
   { href: '/#tools', label: 'Tools' },
-  { href: '/#work', label: 'Work' },
   { href: '/blog', label: 'Writing', keep: true },
   { href: '/#contact', label: 'Contact', keep: true },
 ];
@@ -33,6 +33,15 @@ const links = [
   const where = document.getElementById('where');
   const sections = document.querySelectorAll<HTMLElement>('[data-name]');
   const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.site-header nav a')];
+  // Tuck the bar away while reading down; bring it back on any scroll up.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (header) header.classList.toggle('tucked', y > 240 && y > lastY + 4 && !header.contains(document.activeElement));
+    if (Math.abs(y - lastY) > 4) lastY = y;
+  }, { passive: true });
+
   if (where && sections.length && location.pathname === '/') {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
