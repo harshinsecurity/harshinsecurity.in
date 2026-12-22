@@ -20,6 +20,14 @@ export const advisoryRecord = { url: record, total: 14, aiTotal: 13 };
 
 export const disclosures: Disclosure[] = [
   {
+    id: 'CVE-2026-112490',
+    product: 'Apple iOS and iPadOS kernel',
+    issue: 'An attacker on the local network could crash the device (denial of service). Apple fixed it with improved memory handling. Shared credit with agenticensor.',
+    year: '2026',
+    status: 'published',
+    url: 'https://support.apple.com/en-us/149230',
+  },
+  {
     id: 'CVE-2026-5796',
     product: 'GitLab CE/EE',
     issue: 'Broken access control in the group packages API exposed package metadata from projects with the registry turned off. Affected versions 13.6 to 19.1.',

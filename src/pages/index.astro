@@ -55,7 +55,7 @@ const work = [
 
 <BaseLayout
   title="Harsh Kumar — Security Researcher"
-  description="Security researcher at Simbian, specialising in AI agent security. Credited advisories in AI agent platforms, a GitLab CVE, and thanks from Apple, Google and 100+ security teams."
+  description="Security researcher at Simbian, specialising in AI agent security. CVEs in Apple iOS and GitLab, advisories in AI agent platforms, and thanks from Google and 100+ security teams."
   theme="paper"
 >
   <div class="home">
@@ -79,7 +79,7 @@ const work = [
           <dl>
             <dt>Now</dt><dd>Researcher, Simbian</dd>
             <dt>Hall of Fame</dt><dd>100+ programs</dd>
-            <dt>CVEs and advisories</dt><dd>2 CVEs, {advisoryRecord.total} advisories</dd>
+            <dt>CVEs and advisories</dt><dd>{disclosures.filter((d) => d.id.startsWith('CVE-')).length} CVEs, {advisoryRecord.total} advisories</dd>
             <dt>Mozilla on HackerOne</dt><dd>Top 10 researcher</dd>
             <dt>Experience</dt><dd>5+ years</dd>
           </dl>
